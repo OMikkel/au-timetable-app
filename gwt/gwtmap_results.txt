@@ -1,0 +1,92 @@
+
+   ___|  \        / __ __|   \  |     \      _ \
+  |       \  \   /     |    |\/ |    _ \    |   |
+  |   |    \  \ /      |    |   |   ___ \   ___/
+ \____|    _/\_/      _|   _|  _| _/    _\ _|
+                              version 0.1
+
+[+] Analysing
+====================
+../E0BCAE43F822AFAC0ECDF4730B2834FC.cache.js
+Warning: Individual permutation files in -F/--file mode do not include deferred fragments
+
+
+[+] Module Info
+====================
+GWT Version: 2.9.0
+Content-Type: text/x-gwt-rpc; charset=utf-8
+X-GWT-Module-Base: http://127.0.0.1/stub/
+X-GWT-Permutation: E0BCAE43F822AFAC0ECDF4730B2834FC
+
+
+[+] Methods Found
+====================
+
+----- EchoService -----
+
+EchoService.getPreferences()
+EchoService.setUserDetails( nl.eveoh.mytimetable.web.gwt.shared.dto.echo.EchoUserDetailsDTO/1566693969 )
+EchoService.setChannelEnabled( java.lang.String/2004016611, Z )
+
+----- ExtCalService -----
+
+ExtCalService.getAndVerifyAll()
+ExtCalService.performFullSync( J )
+ExtCalService.add( java.lang.String/2004016611, nl.eveoh.mytimetable.web.gwt.shared.dto.ec.SynchronizationAuthRequestDTO/4196292609 )
+ExtCalService.relink( java.lang.String/2004016611, J, nl.eveoh.mytimetable.web.gwt.shared.dto.ec.SynchronizationAuthRequestDTO/4196292609 )
+ExtCalService.remove( J, Z, Z )
+
+----- ScheduleService -----
+
+ScheduleService.poll()
+ScheduleService.resetAuthToken()
+ScheduleService.getEventTypeGroups()
+ScheduleService.getAuthorizedClients()
+ScheduleService.getClientConfiguration()
+ScheduleService.getTimetableEventSequences( java.lang.String/2004016611 )
+ScheduleService.getSubscriptions( java.util.Set )
+ScheduleService.setTimeZone( java.lang.String/2004016611 )
+ScheduleService.setGroupEvents( Z )
+ScheduleService.setShowSections( Z )
+ScheduleService.setMarkEmptyDays( Z )
+ScheduleService.resetSubscription( java.lang.String/2004016611 )
+ScheduleService.removeSubscription( java.lang.String/2004016611 )
+ScheduleService.setShowStudentSets( Z )
+ScheduleService.setDisabledEventTypeGroups( java.util.Set )
+ScheduleService.setCollapsedSubscriptionGroups( java.util.Set )
+ScheduleService.setShowActivityNote1( Z )
+ScheduleService.setShowActivityNote2( Z )
+ScheduleService.setShowActivityNote3( Z )
+ScheduleService.removeAuthorizedClient( java.lang.String/2004016611 )
+ScheduleService.getTimetableSuggestions( java.lang.String/2004016611 )
+ScheduleService.setActiveCondensedState( Z )
+ScheduleService.setDisabledEventTypeGroupsForSync( java.util.Set )
+ScheduleService.setDisabledEventSequences( java.lang.String/2004016611, java.util.Collection )
+ScheduleService.setSubscriptionOptions( java.lang.String/2004016611, java.util.Set )
+ScheduleService.setActiveView( nl.eveoh.mytimetable.web.gwt.shared.gdto.View/2125929132, nl.eveoh.mytimetable.web.gwt.shared.gdto.View/2125929132 )
+ScheduleService.getOptions( java.util.Set, Z )
+ScheduleService.getChildOptions( java.util.Set, Z )
+ScheduleService.getTimetableEventSequences( java.lang.String/2004016611, java.lang.String/2004016611 )
+ScheduleService.setSubscriptionState( java.util.List<java.util.ArrayList/4159755760<java.lang.String/2004016611>>, java.lang.Boolean/476441737, java.lang.Boolean/476441737 )
+ScheduleService.setConcurrencyMode( Z, Z )
+ScheduleService.addSuggestedSubscriptions( java.util.ArrayList/4159755760<java.lang.String/2004016611>, Z )
+ScheduleService.addSubscriptions( java.util.Map, Z )
+ScheduleService.setSubscriptionPersonal( java.lang.String/2004016611, Z )
+ScheduleService.setSubscriptionCollapsed( java.lang.String/2004016611, Z )
+ScheduleService.setDisabledEventTypeGroupsForSubscription( java.lang.String/2004016611, java.util.Collection )
+ScheduleService.setDisabledEventSequences( java.lang.String/2004016611, java.lang.String/2004016611, java.util.Collection )
+ScheduleService.setSubscriptionOptions( java.lang.String/2004016611, java.lang.String/2004016611, java.util.Set )
+ScheduleService.resetTimetableSourceSubscriptions( java.lang.String/2004016611, Z )
+ScheduleService.setSubscriptionState( java.lang.String/2004016611, java.lang.String/2004016611, Z )
+ScheduleService.getSearchResults( java.lang.String/2004016611, Z, java.util.Collection )
+ScheduleService.getTimetables( java.lang.String/2004016611, java.lang.String/2004016611, java.util.List<java.util.ArrayList/4159755760<java.lang.String/2004016611>>, java.lang.String/2004016611 )
+ScheduleService.getUpdatedTimetableFilterOptions( java.lang.String/2004016611, java.lang.String/2004016611, java.util.HashMap/1797211028, java.lang.String/2004016611 )
+ScheduleService.getSchedule( nl.eveoh.threetengwt.LocalDateRange/1459284207, java.lang.String/2004016611, Z, Z, Z )
+ScheduleService.getSchedule( nl.eveoh.threetengwt.LocalDateRange/1459284207, java.lang.String/2004016611, java.util.List<java.util.ArrayList/4159755760<java.lang.String/2004016611>>, Z, Z, Z, Z )
+
+
+[+] Summary
+====================
+Showing 3/3 Services
+Showing 53/53 Methods
+

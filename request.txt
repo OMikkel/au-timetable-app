@@ -1,0 +1,20 @@
+7|0|10|https://timetable.au.dk/mytimetable/|F943320AB66B64CED93C40CE6A5B4B47|nl.eveoh.mytimetable.web.gwt.shared.rpc.ScheduleService|getTimetables|java.lang.String/2004016611|java.util.List|2020|room|java.util.ArrayList/4159755760|5220|1|2|3|4|4|5|5|6|5|7|8|9|0|10|
+
+ScheduleService.getTimetables(
+    java.lang.String/2004016611,
+    java.lang.String/2004016611,
+    java.util.List<java.util.ArrayList/4159755760<java.lang.String/2004016611>>,
+    java.lang.String/2004016611
+)
+
+{
+    "moduleBase": "https://timetable.au.dk/mytimetable/",
+    "permutation": "awdadad"
+    "service": "nl.eveoh.mytimetable.web.gwt.shared.rpc.ScheduleService",
+    "method": "getTimetables",
+    "parameters": [
+        {
+            "type":
+        }
+    ]
+}
