@@ -1,0 +1,31 @@
+[
+  {
+    "TimetableTypeGDTO": {
+      "bool1": false,
+      "bool2": true,
+      "bool3": false,
+      "bool4": true,
+      "bool5": true,
+      "childEventSequenceFilterMode": false,
+      "childOptionMode": false,
+      "eventSequenceFilterMode": false,
+      "eventTypeGroupFilterMode": true,
+      "int1": 3,
+      "int2": 6,
+      "linkedHashSet": [],
+      "object1": null,
+      "optionMode": false,
+      "searchMatchMode": true,
+      "string1": "Locations",
+      "string2": "Location",
+      "string3": "room"
+    },
+    "hashMap": {},
+    "object1": null,
+    "object2": null,
+    "object3": null,
+    "string1": "2020!room!5220-014",
+    "string2": "5220-014",
+    "string3": "5220-014 Seminarlokale"
+  }
+]

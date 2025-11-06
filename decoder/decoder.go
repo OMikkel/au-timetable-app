@@ -38,9 +38,10 @@ type Decoder struct {
 	flags       int
 	version     int
 	objectCache []*DecodedObject
+	debug       bool
 }
 
-func NewDecoder(payload bytes.Buffer) *Decoder {
+func NewDecoder(payload bytes.Buffer, debug bool) *Decoder {
 	return &Decoder{
 		payload:     payload.String(),
 		cursor:      0,
@@ -49,11 +50,11 @@ func NewDecoder(payload bytes.Buffer) *Decoder {
 		flags:       0,
 		version:     0,
 		objectCache: make([]*DecodedObject, 0),
+		debug:       debug,
 	}
 }
 
 func (d *Decoder) Decode() (any, error) {
-
 	if after, ok := strings.CutPrefix(d.payload, "//OK"); ok {
 		d.payload = after
 	} else if after, ok := strings.CutPrefix(d.payload, "//EX"); ok {
@@ -73,7 +74,9 @@ func (d *Decoder) Decode() (any, error) {
 		return nil, fmt.Errorf("failed to pop version from parsed response")
 	}
 	d.version = int(value.(float64))
-	println("GWT-RPC Version:", d.version)
+	if d.debug {
+		println("GWT-RPC Version:", d.version)
+	}
 
 	// get flag
 	value, err = pop(&parsedResponse)
@@ -81,7 +84,9 @@ func (d *Decoder) Decode() (any, error) {
 		return nil, fmt.Errorf("failed to pop flag from parsed response")
 	}
 	d.flags = int(value.(float64))
-	println("GWT-RPC Flags:", d.flags)
+	if d.debug {
+		println("GWT-RPC Flags:", d.flags)
+	}
 
 	// get strings
 	strings, err := pop(&parsedResponse)
@@ -99,7 +104,9 @@ func (d *Decoder) Decode() (any, error) {
 	} else {
 		return nil, fmt.Errorf("failed to assert []interface{} type for strings")
 	}
-	println("GWT-RPC Strings: ", len(d.strings))
+	if d.debug {
+		println("GWT-RPC Strings: ", len(d.strings))
+	}
 
 	for _, idx := range parsedResponse {
 		if index, ok := idx.(float64); ok {
@@ -108,10 +115,14 @@ func (d *Decoder) Decode() (any, error) {
 			return nil, fmt.Errorf("failed to assert index type for value %v", idx)
 		}
 	}
-	println("GWT-RPC Indices: ", len(d.indices))
+	if d.debug {
+		println("GWT-RPC Indices: ", len(d.indices))
+	}
 
 	d.cursor = len(d.indices) - 1
-	println("Starting decode with cursor at:", d.cursor)
+	if d.debug {
+		println("Starting decode with cursor at:", d.cursor)
+	}
 
 	// var decodedObjects []Primitive
 
@@ -125,17 +136,19 @@ func (d *Decoder) Decode() (any, error) {
 	// 	decodedObjects = append(decodedObjects, obj)
 	// }
 	rootObject := d.extractObject()
-	if jsonString, err := json.Marshal(rootObject); err == nil {
-		fmt.Println("Final decoded object JSON string length:", len(jsonString))
-		fmt.Printf("Final decoded object JSON string preview: %s\n", string(jsonString))
-	} else {
-		return nil, fmt.Errorf("failed to marshal final object to JSON: %w", err)
-	}
-	prettyJSON, err := json.MarshalIndent(rootObject, "", "  ")
-	if err == nil {
-		fmt.Println("--- DECODED GWT-RPC PAYLOAD ---")
-		fmt.Println(string(prettyJSON))
-		fmt.Println("-------------------------------")
+	if d.debug {
+		if jsonString, err := json.Marshal(rootObject); err == nil {
+			fmt.Println("Final decoded object JSON string length:", len(jsonString))
+			fmt.Printf("Final decoded object JSON string preview: %s\n", string(jsonString))
+		} else {
+			return nil, fmt.Errorf("failed to marshal final object to JSON: %w", err)
+		}
+		prettyJSON, err := json.MarshalIndent(rootObject, "", "  ")
+		if err == nil {
+			fmt.Println("--- DECODED GWT-RPC PAYLOAD ---")
+			fmt.Println(string(prettyJSON))
+			fmt.Println("-------------------------------")
+		}
 	}
 
 	return rootObject, nil

@@ -1,4 +1,4 @@
-package test_test
+package tests
 
 import (
 	"bytes"
@@ -22,7 +22,7 @@ func TestDecoder1(t *testing.T) {
 	if _, err = payloadBuffer.ReadFrom(payloadFile); err != nil {
 		t.Errorf("Error reading payload file: %v", err)
 	}
-	d := decoder.NewDecoder(payloadBuffer)
+	d := decoder.NewDecoder(payloadBuffer, false)
 	result, err := d.Decode()
 	if err != nil {
 		t.Errorf("Error decoding GWT-RPC payload: %v", err)
@@ -42,7 +42,7 @@ func TestDecoder1(t *testing.T) {
 		t.Errorf("Error writing output JSON file: %v", err)
 	}
 
-	resultFile, err := os.Open("testdata/TestDecoder1Result.txt")
+	resultFile, err := os.Open("testdata/TestDecoder1Result.json")
 	if err != nil {
 		t.Errorf("Error opening result file: %v", err)
 	}
@@ -76,7 +76,7 @@ func TestDecoder2(t *testing.T) {
 	if _, err = payloadBuffer.ReadFrom(payloadFile); err != nil {
 		t.Errorf("Error reading payload file: %v", err)
 	}
-	d := decoder.NewDecoder(payloadBuffer)
+	d := decoder.NewDecoder(payloadBuffer, false)
 	result, err := d.Decode()
 	if err != nil {
 		t.Errorf("Error decoding GWT-RPC payload: %v", err)
@@ -96,7 +96,7 @@ func TestDecoder2(t *testing.T) {
 		t.Errorf("Error writing output JSON file: %v", err)
 	}
 
-	resultFile, err := os.Open("testdata/TestDecoder2Result.txt")
+	resultFile, err := os.Open("testdata/TestDecoder2Result.json")
 	if err != nil {
 		t.Errorf("Error opening result file: %v", err)
 		return
