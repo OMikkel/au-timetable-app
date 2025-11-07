@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"os"
 	"strings"
 )
 
@@ -41,7 +42,7 @@ type Decoder struct {
 	debug       bool
 }
 
-func NewDecoder(payload bytes.Buffer, debug bool) *Decoder {
+func NewDecoder(payload bytes.Buffer) *Decoder {
 	return &Decoder{
 		payload:     payload.String(),
 		cursor:      0,
@@ -50,7 +51,7 @@ func NewDecoder(payload bytes.Buffer, debug bool) *Decoder {
 		flags:       0,
 		version:     0,
 		objectCache: make([]*DecodedObject, 0),
-		debug:       debug,
+		debug:       os.Getenv("DEVELOPMENT") == "true",
 	}
 }
 
@@ -154,7 +155,7 @@ func (d *Decoder) Decode() (any, error) {
 	return rootObject, nil
 }
 
-func (d *Decoder) extractObject() any {
+func (d *Decoder) extractObject() *DecodedObject {
 	obj := &DecodedObject{}
 	value := d.readValue()
 	obj.History = []int{value}
@@ -205,6 +206,14 @@ func (d *Decoder) extractObject() any {
 		resObj = d.decodeMap()
 		history = resObj.History
 		val = resObj.Value
+	case "java.util.HashSet": // TODO: Not sure this is correct
+		resObj = d.decodeList()
+		history = resObj.History
+		val = resObj.Value
+	case "java.util.TreeSet":
+		resObj = d.decodeTreeSet()
+		history = resObj.History
+		val = resObj.Value
 	case "nl.eveoh.mytimetable.web.gwt.shared.gdto.TimetableGDTO":
 		resObj = d.decodeTimeTableGDTO()
 		history = resObj.History
@@ -233,6 +242,61 @@ func (d *Decoder) extractObject() any {
 		resObj = d.getNextBool()
 		history = resObj.History
 		val = resObj.Value
+	case "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventGDTO":
+		resObj = d.decodeEventGDTO()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.mytimetable.web.gwt.shared.gdto.DepartmentGDTO":
+		resObj = d.decodeDepartmentGDTO()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO":
+		resObj = d.decodeDateTimeGDTO()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.mytimetable.web.gwt.shared.gdto.AbstractEntityGDTOComparator":
+		val = make(map[string]any)
+		history = make([]int, 0)
+		return obj
+	case "nl.eveoh.mytimetable.web.gwt.shared.gdto.LocationGDTO":
+		resObj = d.decodeLocationGDTO()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGDTO":
+		resObj = d.decodeEventTypeGDTO()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGroupGDTO":
+		resObj = d.decodeEventTypeGroupGDTO()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.threetengwt.OffsetDateTime":
+		resObj = d.decodeOffsetDateTime()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.threetengwt.LocalDateTime":
+		resObj = d.decodeLocalDateTime()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.threetengwt.ZoneOffset":
+		resObj = d.getNextInt()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.threetengwt.LocalDate":
+		resObj = d.decodeLocalDate()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.threetengwt.LocalTime":
+		resObj = d.decodeLocalTime()
+		history = resObj.History
+		val = resObj.Value
+	case "nl.eveoh.mytimetable.common.model.Color":
+		fields := make(map[string]any)
+		history = make([]int, 0)
+		fields["red"] = d.getNextInt()
+		fields["green"] = d.getNextInt()
+		fields["blue"] = d.getNextInt()
+		val = fields
 	case "java.lang.String":
 		resObj = d.getNextString()
 		history = resObj.History
@@ -273,7 +337,6 @@ func (d *Decoder) decodeList() *DecodedObject {
 	return obj
 }
 
-// TODO: Not sure this follows the decode pattern
 func (d *Decoder) decodeMap() *DecodedObject {
 	obj := d.getNextRawValue()
 	obj.Type = "hash_map"
@@ -285,13 +348,34 @@ func (d *Decoder) decodeMap() *DecodedObject {
 
 	hMap := make(map[string]any, size)
 	for i := 0; i < size; i++ {
-		key := d.extractObject()
+		keyObj := d.extractObject()
+		keyValue, ok := keyObj.Value.(string)
+		if !ok {
+			log.Fatalf("invalid type for map key: %v\nAt cursor: %d\n", keyObj.Value, d.cursor)
+		}
 		val := d.extractObject()
 
 		// GWT Map keys are typically strings.
-		hMap[fmt.Sprintf("%v", key)] = val
+		hMap[keyValue] = val
 	}
 	obj.Value = hMap
+	return obj
+}
+
+func (d *Decoder) decodeTreeSet() *DecodedObject {
+	_ = d.extractObject()
+	obj := d.getNextRawValue()
+	obj.Type = "tree_set"
+	size, ok := obj.Value.(int)
+	if !ok {
+		log.Fatalf("invalid type for treeset size: %v\nAt cursor: %d\n", obj.Value, d.cursor)
+	}
+	elements := make([]any, size)
+	for i := 0; i < size; i++ {
+		element := d.extractObject()
+		elements[i] = element
+	}
+	obj.Value = elements
 	return obj
 }
 
@@ -344,6 +428,234 @@ func (d *Decoder) decodeTimeTableTypeGDTO() *DecodedObject {
 	return &DecodedObject{
 		Type:    "nl.eveoh.mytimetable.web.gwt.shared.gdto.TimetableTypeGDTO",
 		History: []int{},
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeEventGDTO() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["object1"] = d.extractObject()
+	fields["object2"] = d.extractObject()
+	fields["department"] = d.extractObject()
+	fields["object3"] = d.extractObject()
+
+	fields["endDate"] = d.extractObject()
+	fields["object4"] = d.extractObject()
+
+	fields["object2"] = d.extractObject()
+	fields["string1"] = d.getNextString()
+
+	fields["object4"] = d.extractObject()
+	fields["object5"] = d.extractObject()
+	fields["object6"] = d.extractObject()
+	fields["object7"] = d.extractObject()
+	fields["string1"] = d.getNextString()
+
+	fields["object5"] = d.extractObject()
+	fields["object6"] = d.extractObject()
+	fields["object7"] = d.extractObject()
+	fields["boolean1"] = d.getNextBool()
+	fields["boolean2"] = d.getNextBool()
+	fields["boolean3"] = d.getNextBool()
+	fields["object8"] = d.extractObject()
+	fields["object9"] = d.extractObject()
+	fields["object10"] = d.extractObject()
+	fields["object11"] = d.extractObject()
+	fields["startDate"] = d.extractObject()
+	fields["object12"] = d.extractObject()
+	fields["object13"] = d.extractObject()
+	fields["eventType"] = d.extractObject()
+	fields["object14"] = d.extractObject()
+	fields["object15"] = d.extractObject()
+	fields["string2"] = d.getNextString()
+	fields["object16"] = d.extractObject()
+	fields["string3"] = d.getNextString()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventGDTO",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeDepartmentGDTO() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["object1"] = d.extractObject()
+	fields["string1"] = d.getNextString()
+	fields["string2"] = d.getNextString()
+	fields["string3"] = d.getNextString()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.mytimetable.web.gwt.shared.gdto.DepartmentGDTO",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeDateTimeGDTO() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["object1"] = d.extractObject()
+	fields["offsetDate"] = d.extractObject()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeOffsetDateTime() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["localDateTime"] = d.extractObject()
+	fields["zoneOffset"] = d.extractObject()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.threetengwt.OffsetDateTime",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeLocalDateTime() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["localDate"] = d.extractObject()
+	fields["localTime"] = d.extractObject()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.threetengwt.LocalDateTime",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeLocalDate() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["day"] = d.getNextInt()
+	fields["month"] = d.getNextInt()
+	fields["year"] = d.getNextInt()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.threetengwt.LocalDate",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeLocalTime() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["hour"] = d.getNextInt()
+	fields["minute"] = d.getNextInt()
+	fields["second"] = d.getNextInt()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.threetengwt.LocalTime",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeLocationGDTO() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["object1"] = d.extractObject()
+	fields["object2"] = d.extractObject()
+	fields["object3"] = d.extractObject()
+	fields["string1"] = d.getNextString()
+	fields["string2"] = d.getNextString()
+	fields["string3"] = d.getNextString()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.mytimetable.web.gwt.shared.gdto.LocationGDTO",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeEventTypeGDTO() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["color"] = d.extractObject()
+	fields["group"] = d.extractObject()
+	fields["object1"] = d.extractObject()
+	fields["string1"] = d.getNextString()
+	fields["string2"] = d.getNextString()
+	fields["string3"] = d.getNextString()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGDTO",
+		History: history,
+		Value:   fields,
+	}
+}
+
+func (d *Decoder) decodeEventTypeGroupGDTO() *DecodedObject {
+	fields := make(map[string]any)
+	history := make([]int, 0)
+
+	// Fields are serialized in reverse order of their declaration in the Java class.
+	// We decode them by recursively calling extractObject.
+	fields["object1"] = d.extractObject()
+	fields["string1"] = d.getNextString()
+	fields["object2"] = d.extractObject()
+	fields["string2"] = d.getNextString()
+
+	// This function doesn't consume an index itself, its children do.
+	// The history is implicitly collected by the children.
+	return &DecodedObject{
+		Type:    "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGroupGDTO",
+		History: history,
 		Value:   fields,
 	}
 }

@@ -1,0 +1,1087 @@
+{
+  "type": "java.util.ArrayList",
+  "history": [
+    1,
+    2
+  ],
+  "value": [
+    {
+      "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventGDTO",
+      "history": [
+        2
+      ],
+      "value": {
+        "boolean1": {
+          "type": "boolean",
+          "history": [
+            1
+          ],
+          "value": true
+        },
+        "boolean2": {
+          "type": "boolean",
+          "history": [
+            0
+          ],
+          "value": false
+        },
+        "boolean3": {
+          "type": "boolean",
+          "history": [
+            0
+          ],
+          "value": false
+        },
+        "department": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DepartmentGDTO",
+          "history": [
+            7
+          ],
+          "value": {
+            "object1": {
+              "type": "java.util.HashMap",
+              "history": [
+                3,
+                0
+              ],
+              "value": {}
+            },
+            "string1": {
+              "type": "string",
+              "history": [
+                8
+              ],
+              "value": "2020!5100"
+            },
+            "string2": {
+              "type": "string",
+              "history": [
+                9
+              ],
+              "value": "5100"
+            },
+            "string3": {
+              "type": "string",
+              "history": [
+                10
+              ],
+              "value": "Institut for Matematik"
+            }
+          }
+        },
+        "endDate": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+          "history": [
+            11
+          ],
+          "value": {
+            "object1": {
+              "type": "object",
+              "history": [
+                0
+              ],
+              "value": null
+            },
+            "offsetDate": {
+              "type": "nl.eveoh.threetengwt.OffsetDateTime",
+              "history": [
+                12
+              ],
+              "value": {
+                "localDateTime": {
+                  "type": "nl.eveoh.threetengwt.LocalDateTime",
+                  "history": [
+                    13
+                  ],
+                  "value": {
+                    "localDate": {
+                      "type": "nl.eveoh.threetengwt.LocalDate",
+                      "history": [
+                        14
+                      ],
+                      "value": {
+                        "day": {
+                          "type": "int",
+                          "history": [
+                            6
+                          ],
+                          "value": 6
+                        },
+                        "month": {
+                          "type": "int",
+                          "history": [
+                            11
+                          ],
+                          "value": 11
+                        },
+                        "year": {
+                          "type": "int",
+                          "history": [
+                            2025
+                          ],
+                          "value": 2025
+                        }
+                      }
+                    },
+                    "localTime": {
+                      "type": "nl.eveoh.threetengwt.LocalTime",
+                      "history": [
+                        15
+                      ],
+                      "value": {
+                        "hour": {
+                          "type": "int",
+                          "history": [
+                            12
+                          ],
+                          "value": 12
+                        },
+                        "minute": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        },
+                        "second": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "zoneOffset": {
+                  "type": "nl.eveoh.threetengwt.ZoneOffset",
+                  "history": [
+                    16,
+                    3600
+                  ],
+                  "value": 3600
+                }
+              }
+            }
+          }
+        },
+        "eventType": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGDTO",
+          "history": [
+            26
+          ],
+          "value": {
+            "color": {
+              "type": "nl.eveoh.mytimetable.common.model.Color",
+              "history": [
+                27
+              ],
+              "value": {
+                "blue": {
+                  "type": "int",
+                  "history": [
+                    0
+                  ],
+                  "value": 0
+                },
+                "green": {
+                  "type": "int",
+                  "history": [
+                    255
+                  ],
+                  "value": 255
+                },
+                "red": {
+                  "type": "int",
+                  "history": [
+                    255
+                  ],
+                  "value": 255
+                }
+              }
+            },
+            "group": {
+              "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGroupGDTO",
+              "history": [
+                28
+              ],
+              "value": {
+                "object1": {
+                  "type": "java.util.HashMap",
+                  "history": [
+                    3,
+                    0
+                  ],
+                  "value": {}
+                },
+                "object2": {
+                  "type": "object",
+                  "history": [
+                    0
+                  ],
+                  "value": null
+                },
+                "string1": {
+                  "type": "string",
+                  "history": [
+                    29
+                  ],
+                  "value": "FOR01"
+                },
+                "string2": {
+                  "type": "string",
+                  "history": [
+                    30
+                  ],
+                  "value": "Forelæsning"
+                }
+              }
+            },
+            "object1": {
+              "type": "java.util.HashMap",
+              "history": [
+                3,
+                0
+              ],
+              "value": {}
+            },
+            "string1": {
+              "type": "string",
+              "history": [
+                29
+              ],
+              "value": "FOR01"
+            },
+            "string2": {
+              "type": "string",
+              "history": [
+                29
+              ],
+              "value": "FOR01"
+            },
+            "string3": {
+              "type": "string",
+              "history": [
+                30
+              ],
+              "value": "Forelæsning"
+            }
+          }
+        },
+        "object1": {
+          "type": "java.util.HashMap",
+          "history": [
+            3,
+            1
+          ],
+          "value": {
+            "2020!room!1533-103": {
+              "type": "java.util.HashSet",
+              "history": [
+                6,
+                0
+              ],
+              "value": []
+            }
+          }
+        },
+        "object10": {
+          "type": "java.lang.Integer",
+          "history": [
+            25,
+            0
+          ],
+          "value": 0
+        },
+        "object11": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object12": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object13": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object14": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object15": {
+          "type": "java.util.HashMap",
+          "history": [
+            3,
+            4
+          ],
+          "value": {
+            "ModuleName": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                35
+              ],
+              "value": "Introduction to Mathematics and Optimisation (EN)"
+            },
+            "ModuleUser2": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                37
+              ],
+              "value": "Introduction to Mathematics and Optimisation [EN]"
+            },
+            "NoPublishStaff": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                32
+              ],
+              "value": "false"
+            },
+            "NoPublishStudent": {
+              "type": "java.lang.String:back_reference",
+              "history": [
+                -32
+              ],
+              "value": "false"
+            }
+          }
+        },
+        "object16": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object2": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object3": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object4": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object5": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object6": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object7": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object8": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object9": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "startDate": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+          "history": [
+            11
+          ],
+          "value": {
+            "object1": {
+              "type": "object",
+              "history": [
+                0
+              ],
+              "value": null
+            },
+            "offsetDate": {
+              "type": "nl.eveoh.threetengwt.OffsetDateTime",
+              "history": [
+                12
+              ],
+              "value": {
+                "localDateTime": {
+                  "type": "nl.eveoh.threetengwt.LocalDateTime",
+                  "history": [
+                    13
+                  ],
+                  "value": {
+                    "localDate": {
+                      "type": "nl.eveoh.threetengwt.LocalDate",
+                      "history": [
+                        14
+                      ],
+                      "value": {
+                        "day": {
+                          "type": "int",
+                          "history": [
+                            6
+                          ],
+                          "value": 6
+                        },
+                        "month": {
+                          "type": "int",
+                          "history": [
+                            11
+                          ],
+                          "value": 11
+                        },
+                        "year": {
+                          "type": "int",
+                          "history": [
+                            2025
+                          ],
+                          "value": 2025
+                        }
+                      }
+                    },
+                    "localTime": {
+                      "type": "nl.eveoh.threetengwt.LocalTime",
+                      "history": [
+                        15
+                      ],
+                      "value": {
+                        "hour": {
+                          "type": "int",
+                          "history": [
+                            10
+                          ],
+                          "value": 10
+                        },
+                        "minute": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        },
+                        "second": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "zoneOffset": {
+                  "type": "nl.eveoh.threetengwt.ZoneOffset",
+                  "history": [
+                    16,
+                    3600
+                  ],
+                  "value": 3600
+                }
+              }
+            }
+          }
+        },
+        "string1": {
+          "type": "string",
+          "history": [
+            24
+          ],
+          "value": "550241U003"
+        },
+        "string2": {
+          "type": "string",
+          "history": [
+            17
+          ],
+          "value": "2020!204857-15"
+        },
+        "string3": {
+          "type": "string",
+          "history": [
+            37
+          ],
+          "value": "Introduction to Mathematics and Optimisation [EN]"
+        }
+      }
+    },
+    {
+      "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventGDTO",
+      "history": [
+        2
+      ],
+      "value": {
+        "boolean1": {
+          "type": "boolean",
+          "history": [
+            1
+          ],
+          "value": true
+        },
+        "boolean2": {
+          "type": "boolean",
+          "history": [
+            0
+          ],
+          "value": false
+        },
+        "boolean3": {
+          "type": "boolean",
+          "history": [
+            0
+          ],
+          "value": false
+        },
+        "department": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DepartmentGDTO",
+          "history": [
+            7
+          ],
+          "value": {
+            "object1": {
+              "type": "java.util.HashMap",
+              "history": [
+                3,
+                0
+              ],
+              "value": {}
+            },
+            "string1": {
+              "type": "string",
+              "history": [
+                8
+              ],
+              "value": "2020!5100"
+            },
+            "string2": {
+              "type": "string",
+              "history": [
+                9
+              ],
+              "value": "5100"
+            },
+            "string3": {
+              "type": "string",
+              "history": [
+                10
+              ],
+              "value": "Institut for Matematik"
+            }
+          }
+        },
+        "endDate": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+          "history": [
+            11
+          ],
+          "value": {
+            "object1": {
+              "type": "object",
+              "history": [
+                0
+              ],
+              "value": null
+            },
+            "offsetDate": {
+              "type": "nl.eveoh.threetengwt.OffsetDateTime",
+              "history": [
+                12
+              ],
+              "value": {
+                "localDateTime": {
+                  "type": "nl.eveoh.threetengwt.LocalDateTime",
+                  "history": [
+                    13
+                  ],
+                  "value": {
+                    "localDate": {
+                      "type": "nl.eveoh.threetengwt.LocalDate",
+                      "history": [
+                        14
+                      ],
+                      "value": {
+                        "day": {
+                          "type": "int",
+                          "history": [
+                            6
+                          ],
+                          "value": 6
+                        },
+                        "month": {
+                          "type": "int",
+                          "history": [
+                            11
+                          ],
+                          "value": 11
+                        },
+                        "year": {
+                          "type": "int",
+                          "history": [
+                            2025
+                          ],
+                          "value": 2025
+                        }
+                      }
+                    },
+                    "localTime": {
+                      "type": "nl.eveoh.threetengwt.LocalTime",
+                      "history": [
+                        15
+                      ],
+                      "value": {
+                        "hour": {
+                          "type": "int",
+                          "history": [
+                            16
+                          ],
+                          "value": 16
+                        },
+                        "minute": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        },
+                        "second": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "zoneOffset": {
+                  "type": "nl.eveoh.threetengwt.ZoneOffset",
+                  "history": [
+                    16,
+                    3600
+                  ],
+                  "value": 3600
+                }
+              }
+            }
+          }
+        },
+        "eventType": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGDTO",
+          "history": [
+            26
+          ],
+          "value": {
+            "color": {
+              "type": "nl.eveoh.mytimetable.common.model.Color",
+              "history": [
+                27
+              ],
+              "value": {
+                "blue": {
+                  "type": "int",
+                  "history": [
+                    0
+                  ],
+                  "value": 0
+                },
+                "green": {
+                  "type": "int",
+                  "history": [
+                    255
+                  ],
+                  "value": 255
+                },
+                "red": {
+                  "type": "int",
+                  "history": [
+                    255
+                  ],
+                  "value": 255
+                }
+              }
+            },
+            "group": {
+              "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGroupGDTO",
+              "history": [
+                28
+              ],
+              "value": {
+                "object1": {
+                  "type": "java.util.HashMap",
+                  "history": [
+                    3,
+                    0
+                  ],
+                  "value": {}
+                },
+                "object2": {
+                  "type": "object",
+                  "history": [
+                    0
+                  ],
+                  "value": null
+                },
+                "string1": {
+                  "type": "string",
+                  "history": [
+                    29
+                  ],
+                  "value": "FOR01"
+                },
+                "string2": {
+                  "type": "string",
+                  "history": [
+                    30
+                  ],
+                  "value": "Forelæsning"
+                }
+              }
+            },
+            "object1": {
+              "type": "java.util.HashMap",
+              "history": [
+                3,
+                0
+              ],
+              "value": {}
+            },
+            "string1": {
+              "type": "string",
+              "history": [
+                29
+              ],
+              "value": "FOR01"
+            },
+            "string2": {
+              "type": "string",
+              "history": [
+                29
+              ],
+              "value": "FOR01"
+            },
+            "string3": {
+              "type": "string",
+              "history": [
+                30
+              ],
+              "value": "Forelæsning"
+            }
+          }
+        },
+        "object1": {
+          "type": "java.util.HashMap",
+          "history": [
+            3,
+            1
+          ],
+          "value": {
+            "2020!room!1533-103": {
+              "type": "java.util.HashSet",
+              "history": [
+                6,
+                0
+              ],
+              "value": []
+            }
+          }
+        },
+        "object10": {
+          "type": "java.lang.Integer:back_reference",
+          "history": [
+            -18
+          ],
+          "value": 0
+        },
+        "object11": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object12": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object13": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object14": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object15": {
+          "type": "java.util.HashMap",
+          "history": [
+            3,
+            4
+          ],
+          "value": {
+            "ModuleName": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                40
+              ],
+              "value": "Lineære Transformationer"
+            },
+            "ModuleUser2": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                41
+              ],
+              "value": "Linear Transformations"
+            },
+            "NoPublishStaff": {
+              "type": "java.lang.String:back_reference",
+              "history": [
+                -32
+              ],
+              "value": "false"
+            },
+            "NoPublishStudent": {
+              "type": "java.lang.String:back_reference",
+              "history": [
+                -32
+              ],
+              "value": "false"
+            }
+          }
+        },
+        "object16": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object2": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object3": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object4": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object5": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object6": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object7": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object8": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object9": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "startDate": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+          "history": [
+            11
+          ],
+          "value": {
+            "object1": {
+              "type": "object",
+              "history": [
+                0
+              ],
+              "value": null
+            },
+            "offsetDate": {
+              "type": "nl.eveoh.threetengwt.OffsetDateTime",
+              "history": [
+                12
+              ],
+              "value": {
+                "localDateTime": {
+                  "type": "nl.eveoh.threetengwt.LocalDateTime",
+                  "history": [
+                    13
+                  ],
+                  "value": {
+                    "localDate": {
+                      "type": "nl.eveoh.threetengwt.LocalDate",
+                      "history": [
+                        14
+                      ],
+                      "value": {
+                        "day": {
+                          "type": "int",
+                          "history": [
+                            6
+                          ],
+                          "value": 6
+                        },
+                        "month": {
+                          "type": "int",
+                          "history": [
+                            11
+                          ],
+                          "value": 11
+                        },
+                        "year": {
+                          "type": "int",
+                          "history": [
+                            2025
+                          ],
+                          "value": 2025
+                        }
+                      }
+                    },
+                    "localTime": {
+                      "type": "nl.eveoh.threetengwt.LocalTime",
+                      "history": [
+                        15
+                      ],
+                      "value": {
+                        "hour": {
+                          "type": "int",
+                          "history": [
+                            14
+                          ],
+                          "value": 14
+                        },
+                        "minute": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        },
+                        "second": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "zoneOffset": {
+                  "type": "nl.eveoh.threetengwt.ZoneOffset",
+                  "history": [
+                    16,
+                    3600
+                  ],
+                  "value": 3600
+                }
+              }
+            }
+          }
+        },
+        "string1": {
+          "type": "string",
+          "history": [
+            39
+          ],
+          "value": "550171U010"
+        },
+        "string2": {
+          "type": "string",
+          "history": [
+            38
+          ],
+          "value": "2020!197822-15"
+        },
+        "string3": {
+          "type": "string",
+          "history": [
+            41
+          ],
+          "value": "Linear Transformations"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "boolean1": true,
+    "boolean2": false,
+    "boolean3": false,
+    "department": {
+      "object1": {},
+      "string1": "2020!5100",
+      "string2": "5100",
+      "string3": "Institut for Matematik"
+    },
+    "endDate": {
+      "object1": null,
+      "offsetDate": {
+        "localDateTime": {
+          "localDate": {
+            "day": 6,
+            "month": 11,
+            "year": 2025
+          },
+          "localTime": {
+            "hour": 12,
+            "minute": 0,
+            "second": 0
+          }
+        },
+        "zoneOffset": 3600
+      }
+    },
+    "eventType": {
+      "color": {
+        "blue": 0,
+        "green": 255,
+        "red": 255
+      },
+      "group": {
+        "object1": {},
+        "object2": null,
+        "string1": "FOR01",
+        "string2": "Forelæsning"
+      },
+      "object1": {},
+      "string1": "FOR01",
+      "string2": "FOR01",
+      "string3": "Forelæsning"
+    },
+    "object1": {
+      "2020!room!1533-103": []
+    },
+    "object10": 0,
+    "object11": null,
+    "object12": null,
+    "object13": null,
+    "object14": null,
+    "object15": {
+      "ModuleName": "Introduction to Mathematics and Optimisation (EN)",
+      "ModuleUser2": "Introduction to Mathematics and Optimisation [EN]",
+      "NoPublishStaff": "false",
+      "NoPublishStudent": "false"
+    },
+    "object16": null,
+    "object2": null,
+    "object3": null,
+    "object4": null,
+    "object5": null,
+    "object6": null,
+    "object7": null,
+    "object8": null,
+    "object9": null,
+    "startDate": {
+      "object1": null,
+      "offsetDate": {
+        "localDateTime": {
+          "localDate": {
+            "day": 6,
+            "month": 11,
+            "year": 2025
+          },
+          "localTime": {
+            "hour": 10,
+            "minute": 0,
+            "second": 0
+          }
+        },
+        "zoneOffset": 3600
+      }
+    },
+    "string1": "550241U003",
+    "string2": "2020!204857-15",
+    "string3": "Introduction to Mathematics and Optimisation [EN]"
+  },
+  {
+    "boolean1": true,
+    "boolean2": false,
+    "boolean3": false,
+    "department": {
+      "object1": {},
+      "string1": "2020!5100",
+      "string2": "5100",
+      "string3": "Institut for Matematik"
+    },
+    "endDate": {
+      "object1": null,
+      "offsetDate": {
+        "localDateTime": {
+          "localDate": {
+            "day": 6,
+            "month": 11,
+            "year": 2025
+          },
+          "localTime": {
+            "hour": 16,
+            "minute": 0,
+            "second": 0
+          }
+        },
+        "zoneOffset": 3600
+      }
+    },
+    "eventType": {
+      "color": {
+        "blue": 0,
+        "green": 255,
+        "red": 255
+      },
+      "group": {
+        "object1": {},
+        "object2": null,
+        "string1": "FOR01",
+        "string2": "Forelæsning"
+      },
+      "object1": {},
+      "string1": "FOR01",
+      "string2": "FOR01",
+      "string3": "Forelæsning"
+    },
+    "object1": {
+      "2020!room!1533-103": []
+    },
+    "object10": 0,
+    "object11": null,
+    "object12": null,
+    "object13": null,
+    "object14": null,
+    "object15": {
+      "ModuleName": "Lineære Transformationer",
+      "ModuleUser2": "Linear Transformations",
+      "NoPublishStaff": "false",
+      "NoPublishStudent": "false"
+    },
+    "object16": null,
+    "object2": null,
+    "object3": null,
+    "object4": null,
+    "object5": null,
+    "object6": null,
+    "object7": null,
+    "object8": null,
+    "object9": null,
+    "startDate": {
+      "object1": null,
+      "offsetDate": {
+        "localDateTime": {
+          "localDate": {
+            "day": 6,
+            "month": 11,
+            "year": 2025
+          },
+          "localTime": {
+            "hour": 14,
+            "minute": 0,
+            "second": 0
+          }
+        },
+        "zoneOffset": 3600
+      }
+    },
+    "string1": "550171U010",
+    "string2": "2020!197822-15",
+    "string3": "Linear Transformations"
+  }
+]

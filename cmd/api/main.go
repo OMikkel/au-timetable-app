@@ -20,7 +20,8 @@ func main() {
 
 	apiHandler := api.NewAPIHandler()
 
-	r.HandleFunc("/rooms", apiHandler.RoomHandler)
+	r.HandleFunc("/rooms", api.RoomHandler(apiHandler))
+	r.HandleFunc("/schedule", api.ScheduleHandler(apiHandler))
 
 	http.Handle("/", r)
 

@@ -67,7 +67,7 @@ func (r *Requester) setupRequester() error {
 	return nil
 }
 
-func (r *Requester) requestScheduleService(w io.Writer, payload string) (*http.Response, error) {
+func (r *Requester) requestScheduleService(payload string) (*http.Response, error) {
 	reader := strings.NewReader(payload)
 
 	req, err := http.NewRequest("POST", r.ModuleBase+"scheduleService", reader)
@@ -80,7 +80,9 @@ func (r *Requester) requestScheduleService(w io.Writer, payload string) (*http.R
 	req.Header.Set("X-GWT-Permutation", r.Permutation)
 	req.Header.Set("X-GWT-Module-Base", r.ModuleBase)
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
+	req.Header.Set("Referer", "https://timetable.au.dk/schedule")
 
+	fmt.Printf("Sending request to %s with payload:\n%s\n", req.URL.String(), payload)
 	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil {
@@ -90,6 +92,18 @@ func (r *Requester) requestScheduleService(w io.Writer, payload string) (*http.R
 	return resp, nil
 }
 
-func (r *Requester) RequestGetTimeTables(w io.Writer, search string) (*http.Response, error) {
-	return r.requestScheduleService(w, r.Encoder.EncodeGetTimeTablesCall(search))
+func (r *Requester) RequestGetTimeTables(search string) (*http.Response, error) {
+	return r.requestScheduleService(r.Encoder.EncodeGetTimeTablesCall(search))
+}
+
+func (r *Requester) RequestGetSchedule(dateRange encoder.ScheduleDateRange) (*http.Response, error) {
+	return r.requestScheduleService(r.Encoder.EncodeGetScheduleCall(dateRange))
+}
+
+func (r *Requester) RequestSubscribeRoom(room string) (*http.Response, error) {
+	return r.requestScheduleService(r.Encoder.EncodeSubscribeRoomCall(room))
+}
+
+func (r *Requester) RequestUnsubscribeRoom(room string) (*http.Response, error) {
+	return r.requestScheduleService(r.Encoder.EncodeUnsubscribeRoomCall(room))
 }
