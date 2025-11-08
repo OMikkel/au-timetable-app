@@ -369,11 +369,11 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                             {/* Schedule section */}
                             <div className="grid lg:grid-cols-[auto_1fr] gap-4 sm:gap-6 lg:gap-8 items-start">
                                 {/* Calendar */}
-                                <Card className="shadow-lg">
-                                    <CardHeader className="p-4 sm:p-6">
+                                <Card className="shadow-lg gap-2">
+                                    <CardHeader className="p-0 px-4 sm:px-6">
                                         <h2 className="text-lg sm:text-xl font-semibold">Select Date</h2>
                                     </CardHeader>
-                                    <CardContent className="p-4 sm:p-6">
+                                    <CardContent className="p-0 px-4 sm:px-6">
                                         <div className="border rounded-xl">
                                             <CalendarWithTimezone date={date} setDate={handleDateChange} />
                                         </div>
@@ -455,7 +455,6 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                                                             </svg>
                                                                             <span className="whitespace-nowrap">{formatDateRange(startDateTime, endDateTime, {
                                                                                 locale: "da-DK",
-                                                                                timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
                                                                             })}</span>
                                                                         </div>
                                                                     </div>
