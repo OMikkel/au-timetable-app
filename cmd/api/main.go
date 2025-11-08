@@ -6,6 +6,8 @@ import (
 	"runtime/debug"
 	"test/api"
 	"time"
+
+	"github.com/rs/cors"
 )
 
 type responseWriter struct {
@@ -15,7 +17,6 @@ type responseWriter struct {
 }
 
 func main() {
-
 	r := http.NewServeMux()
 
 	apiHandler := api.NewAPIHandler()
@@ -28,7 +29,7 @@ func main() {
 	loggingRouter := LoggingMiddleware()
 
 	log.Printf("Starting server on :8080")
-	log.Fatal(http.ListenAndServe(":8080", loggingRouter(r)))
+	log.Fatal(http.ListenAndServe(":8080", cors.Default().Handler(loggingRouter(r))))
 }
 
 // LoggingMiddleware logs the incoming HTTP request & its duration.

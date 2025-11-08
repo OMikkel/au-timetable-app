@@ -23,39 +23,59 @@ func ScheduleHandler(h *APIHandler) func(w http.ResponseWriter, r *http.Request)
 			SendErrorResponse(w, "Missing room parameter", http.StatusBadRequest)
 			return
 		}
-		dateRangeParam := r.URL.Query().Get("dateRange")
-		dateParts := strings.Split(dateRangeParam, ":")
-		if len(dateParts) != 6 {
-			SendErrorResponse(w, "Invalid dateRange parameter", http.StatusBadRequest)
+		from := r.URL.Query().Get("from")
+		to := r.URL.Query().Get("to")
+		if from == "" || to == "" {
+			SendErrorResponse(w, "Missing from or to parameter", http.StatusBadRequest)
+			return
+		}
+
+		fromParts := strings.Split(from, ":")
+		if len(fromParts) != 3 {
+			SendErrorResponse(w, "Invalid from parameter", http.StatusBadRequest)
+			return
+		}
+		toParts := strings.Split(to, ":")
+		if len(toParts) != 3 {
+			SendErrorResponse(w, "Invalid to parameter", http.StatusBadRequest)
 			return
 		}
 		dateRange := encoder.ScheduleDateRange{
 			From: encoder.ScheduleDate{
-				Day:   dateParts[0],
-				Month: dateParts[1],
-				Year:  dateParts[2],
+				Day:   fromParts[0],
+				Month: fromParts[1],
+				Year:  fromParts[2],
 			},
 			To: encoder.ScheduleDate{
-				Day:   dateParts[3],
-				Month: dateParts[4],
-				Year:  dateParts[5],
+				Day:   toParts[0],
+				Month: toParts[1],
+				Year:  toParts[2],
 			},
 		}
 
-		// First subscribe to room
-		resp, err := h.Requester.RequestSubscribeRoom(room)
-		if err != nil {
-			SendErrorResponse(w, "Failed to subscribe to room: "+err.Error(), http.StatusInternalServerError)
-			return
+		h.State.mu.RLock()
+		_, exists := h.State.Rooms[room]
+		h.State.mu.RUnlock()
+		if !exists {
+			// First subscribe to room
+			resp, err := h.Requester.RequestSubscribeRoom(room)
+			if err != nil {
+				SendErrorResponse(w, "Failed to subscribe to room: "+err.Error(), http.StatusInternalServerError)
+				return
+			}
+			if resp.StatusCode != http.StatusOK {
+				SendErrorResponse(w, "Failed to subscribe to room: received non-OK status: message: "+resp.Status, http.StatusInternalServerError)
+				return
+			}
+			defer resp.Body.Close()
+
+			h.State.mu.Lock()
+			h.State.Rooms[room] = "subscribed"
+			h.State.mu.Unlock()
 		}
-		if resp.StatusCode != http.StatusOK {
-			SendErrorResponse(w, "Failed to subscribe to room: received non-OK status: message: "+resp.Status, http.StatusInternalServerError)
-			return
-		}
-		defer resp.Body.Close()
 
 		// Get Schedule
-		resp, err = h.Requester.RequestGetSchedule(dateRange)
+		resp, err := h.Requester.RequestGetSchedule(dateRange)
 		if err != nil {
 			SendErrorResponse(w, "Failed to get schedule: "+err.Error(), http.StatusInternalServerError)
 			return
@@ -99,8 +119,15 @@ func ScheduleHandler(h *APIHandler) func(w http.ResponseWriter, r *http.Request)
 			return
 		}
 
-		// Unsubcribe from room
+		// Unsubscribe from room
 		defer func() {
+			h.State.mu.RLock()
+			_, exists := h.State.Rooms[room]
+			h.State.mu.RUnlock()
+			if !exists {
+				return
+			}
+
 			resp, err := h.Requester.RequestUnsubscribeRoom(room)
 			if err != nil {
 				SendErrorResponse(w, "Failed to unsubscribe from room: "+err.Error(), http.StatusInternalServerError)
@@ -111,6 +138,10 @@ func ScheduleHandler(h *APIHandler) func(w http.ResponseWriter, r *http.Request)
 				return
 			}
 			defer resp.Body.Close()
+
+			h.State.mu.Lock()
+			delete(h.State.Rooms, room)
+			h.State.mu.Unlock()
 		}()
 	}
 }

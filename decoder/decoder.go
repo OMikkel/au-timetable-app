@@ -293,9 +293,9 @@ func (d *Decoder) extractObject() *DecodedObject {
 	case "nl.eveoh.mytimetable.common.model.Color":
 		fields := make(map[string]any)
 		history = make([]int, 0)
-		fields["red"] = d.getNextInt()
-		fields["green"] = d.getNextInt()
 		fields["blue"] = d.getNextInt()
+		fields["green"] = d.getNextInt()
+		fields["red"] = d.getNextInt()
 		val = fields
 	case "java.lang.String":
 		resObj = d.getNextString()
@@ -411,7 +411,7 @@ func (d *Decoder) decodeTimeTableTypeGDTO() *DecodedObject {
 	fields["eventSequenceFilterMode"] = d.extractObject()
 	fields["eventTypeGroupFilterMode"] = d.extractObject()
 	fields["string1"] = d.getNextString()
-	fields["string2"] = d.getNextString()
+	fields["roomNumber"] = d.getNextString()
 	fields["string3"] = d.getNextString()
 	fields["optionMode"] = d.extractObject()
 	fields["bool1"] = d.getNextBool()
@@ -453,11 +453,11 @@ func (d *Decoder) decodeEventGDTO() *DecodedObject {
 	fields["object5"] = d.extractObject()
 	fields["object6"] = d.extractObject()
 	fields["object7"] = d.extractObject()
-	fields["string1"] = d.getNextString()
+	fields["courseId"] = d.getNextString()
 
 	fields["object5"] = d.extractObject()
 	fields["object6"] = d.extractObject()
-	fields["object7"] = d.extractObject()
+	fields["notes"] = d.getNextString()
 	fields["boolean1"] = d.getNextBool()
 	fields["boolean2"] = d.getNextBool()
 	fields["boolean3"] = d.getNextBool()
@@ -473,7 +473,7 @@ func (d *Decoder) decodeEventGDTO() *DecodedObject {
 	fields["object15"] = d.extractObject()
 	fields["string2"] = d.getNextString()
 	fields["object16"] = d.extractObject()
-	fields["string3"] = d.getNextString()
+	fields["string1"] = d.getNextString()
 
 	// This function doesn't consume an index itself, its children do.
 	// The history is implicitly collected by the children.

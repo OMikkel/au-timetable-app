@@ -1,0 +1,1087 @@
+{
+  "type": "java.util.ArrayList",
+  "history": [
+    1,
+    2
+  ],
+  "value": [
+    {
+      "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventGDTO",
+      "history": [
+        2
+      ],
+      "value": {
+        "boolean1": {
+          "type": "boolean",
+          "history": [
+            1
+          ],
+          "value": true
+        },
+        "boolean2": {
+          "type": "boolean",
+          "history": [
+            0
+          ],
+          "value": false
+        },
+        "boolean3": {
+          "type": "boolean",
+          "history": [
+            0
+          ],
+          "value": false
+        },
+        "courseId": {
+          "type": "string",
+          "history": [
+            24
+          ],
+          "value": "140211U001"
+        },
+        "department": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DepartmentGDTO",
+          "history": [
+            7
+          ],
+          "value": {
+            "object1": {
+              "type": "java.util.HashMap",
+              "history": [
+                3,
+                0
+              ],
+              "value": {}
+            },
+            "string1": {
+              "type": "string",
+              "history": [
+                8
+              ],
+              "value": "2020!1817"
+            },
+            "string2": {
+              "type": "string",
+              "history": [
+                9
+              ],
+              "value": "1817"
+            },
+            "string3": {
+              "type": "string",
+              "history": [
+                10
+              ],
+              "value": "Institut for Kommunikation og Kultur"
+            }
+          }
+        },
+        "endDate": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+          "history": [
+            11
+          ],
+          "value": {
+            "object1": {
+              "type": "object",
+              "history": [
+                0
+              ],
+              "value": null
+            },
+            "offsetDate": {
+              "type": "nl.eveoh.threetengwt.OffsetDateTime",
+              "history": [
+                12
+              ],
+              "value": {
+                "localDateTime": {
+                  "type": "nl.eveoh.threetengwt.LocalDateTime",
+                  "history": [
+                    13
+                  ],
+                  "value": {
+                    "localDate": {
+                      "type": "nl.eveoh.threetengwt.LocalDate",
+                      "history": [
+                        14
+                      ],
+                      "value": {
+                        "day": {
+                          "type": "int",
+                          "history": [
+                            10
+                          ],
+                          "value": 10
+                        },
+                        "month": {
+                          "type": "int",
+                          "history": [
+                            11
+                          ],
+                          "value": 11
+                        },
+                        "year": {
+                          "type": "int",
+                          "history": [
+                            2025
+                          ],
+                          "value": 2025
+                        }
+                      }
+                    },
+                    "localTime": {
+                      "type": "nl.eveoh.threetengwt.LocalTime",
+                      "history": [
+                        15
+                      ],
+                      "value": {
+                        "hour": {
+                          "type": "int",
+                          "history": [
+                            12
+                          ],
+                          "value": 12
+                        },
+                        "minute": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        },
+                        "second": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "zoneOffset": {
+                  "type": "nl.eveoh.threetengwt.ZoneOffset",
+                  "history": [
+                    16,
+                    3600
+                  ],
+                  "value": 3600
+                }
+              }
+            }
+          }
+        },
+        "eventType": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGDTO",
+          "history": [
+            27
+          ],
+          "value": {
+            "color": {
+              "type": "nl.eveoh.mytimetable.common.model.Color",
+              "history": [
+                28
+              ],
+              "value": {
+                "blue": {
+                  "type": "int",
+                  "history": [
+                    232
+                  ],
+                  "value": 232
+                },
+                "green": {
+                  "type": "int",
+                  "history": [
+                    217
+                  ],
+                  "value": 217
+                },
+                "red": {
+                  "type": "int",
+                  "history": [
+                    130
+                  ],
+                  "value": 130
+                }
+              }
+            },
+            "group": {
+              "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGroupGDTO",
+              "history": [
+                29
+              ],
+              "value": {
+                "object1": {
+                  "type": "java.util.HashMap",
+                  "history": [
+                    3,
+                    0
+                  ],
+                  "value": {}
+                },
+                "object2": {
+                  "type": "object",
+                  "history": [
+                    0
+                  ],
+                  "value": null
+                },
+                "string1": {
+                  "type": "string",
+                  "history": [
+                    30
+                  ],
+                  "value": "HOL02"
+                },
+                "string2": {
+                  "type": "string",
+                  "history": [
+                    31
+                  ],
+                  "value": "Holdundervisning"
+                }
+              }
+            },
+            "object1": {
+              "type": "java.util.HashMap",
+              "history": [
+                3,
+                0
+              ],
+              "value": {}
+            },
+            "string1": {
+              "type": "string",
+              "history": [
+                30
+              ],
+              "value": "HOL02"
+            },
+            "string2": {
+              "type": "string",
+              "history": [
+                30
+              ],
+              "value": "HOL02"
+            },
+            "string3": {
+              "type": "string",
+              "history": [
+                31
+              ],
+              "value": "Holdundervisning"
+            }
+          }
+        },
+        "object1": {
+          "type": "java.util.HashMap",
+          "history": [
+            3,
+            1
+          ],
+          "value": {
+            "2020!room!1584-124": {
+              "type": "java.util.HashSet",
+              "history": [
+                6,
+                0
+              ],
+              "value": []
+            }
+          }
+        },
+        "object10": {
+          "type": "java.lang.Integer",
+          "history": [
+            26,
+            0
+          ],
+          "value": 0
+        },
+        "object11": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object12": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object13": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object14": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object15": {
+          "type": "java.util.HashMap",
+          "history": [
+            3,
+            4
+          ],
+          "value": {
+            "ModuleName": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                36
+              ],
+              "value": "Art, Images, and Vision in Digital Culture"
+            },
+            "ModuleUser2": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                36
+              ],
+              "value": "Art, Images, and Vision in Digital Culture"
+            },
+            "NoPublishStaff": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                33
+              ],
+              "value": "false"
+            },
+            "NoPublishStudent": {
+              "type": "java.lang.String:back_reference",
+              "history": [
+                -32
+              ],
+              "value": "false"
+            }
+          }
+        },
+        "object16": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object2": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object3": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object4": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object5": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object6": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object7": {
+          "type": "string",
+          "history": [
+            25
+          ],
+          "value": "Class"
+        },
+        "object8": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object9": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "startDate": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+          "history": [
+            11
+          ],
+          "value": {
+            "object1": {
+              "type": "object",
+              "history": [
+                0
+              ],
+              "value": null
+            },
+            "offsetDate": {
+              "type": "nl.eveoh.threetengwt.OffsetDateTime",
+              "history": [
+                12
+              ],
+              "value": {
+                "localDateTime": {
+                  "type": "nl.eveoh.threetengwt.LocalDateTime",
+                  "history": [
+                    13
+                  ],
+                  "value": {
+                    "localDate": {
+                      "type": "nl.eveoh.threetengwt.LocalDate",
+                      "history": [
+                        14
+                      ],
+                      "value": {
+                        "day": {
+                          "type": "int",
+                          "history": [
+                            10
+                          ],
+                          "value": 10
+                        },
+                        "month": {
+                          "type": "int",
+                          "history": [
+                            11
+                          ],
+                          "value": 11
+                        },
+                        "year": {
+                          "type": "int",
+                          "history": [
+                            2025
+                          ],
+                          "value": 2025
+                        }
+                      }
+                    },
+                    "localTime": {
+                      "type": "nl.eveoh.threetengwt.LocalTime",
+                      "history": [
+                        15
+                      ],
+                      "value": {
+                        "hour": {
+                          "type": "int",
+                          "history": [
+                            8
+                          ],
+                          "value": 8
+                        },
+                        "minute": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        },
+                        "second": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "zoneOffset": {
+                  "type": "nl.eveoh.threetengwt.ZoneOffset",
+                  "history": [
+                    16,
+                    3600
+                  ],
+                  "value": 3600
+                }
+              }
+            }
+          }
+        },
+        "string1": {
+          "type": "string",
+          "history": [
+            36
+          ],
+          "value": "Art, Images, and Vision in Digital Culture"
+        },
+        "string2": {
+          "type": "string",
+          "history": [
+            17
+          ],
+          "value": "2020!201239-16"
+        }
+      }
+    },
+    {
+      "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventGDTO",
+      "history": [
+        2
+      ],
+      "value": {
+        "boolean1": {
+          "type": "boolean",
+          "history": [
+            1
+          ],
+          "value": true
+        },
+        "boolean2": {
+          "type": "boolean",
+          "history": [
+            0
+          ],
+          "value": false
+        },
+        "boolean3": {
+          "type": "boolean",
+          "history": [
+            0
+          ],
+          "value": false
+        },
+        "courseId": {
+          "type": "string",
+          "history": [
+            39
+          ],
+          "value": "140181U002"
+        },
+        "department": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DepartmentGDTO",
+          "history": [
+            7
+          ],
+          "value": {
+            "object1": {
+              "type": "java.util.HashMap",
+              "history": [
+                3,
+                0
+              ],
+              "value": {}
+            },
+            "string1": {
+              "type": "string",
+              "history": [
+                8
+              ],
+              "value": "2020!1817"
+            },
+            "string2": {
+              "type": "string",
+              "history": [
+                9
+              ],
+              "value": "1817"
+            },
+            "string3": {
+              "type": "string",
+              "history": [
+                10
+              ],
+              "value": "Institut for Kommunikation og Kultur"
+            }
+          }
+        },
+        "endDate": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+          "history": [
+            11
+          ],
+          "value": {
+            "object1": {
+              "type": "object",
+              "history": [
+                0
+              ],
+              "value": null
+            },
+            "offsetDate": {
+              "type": "nl.eveoh.threetengwt.OffsetDateTime",
+              "history": [
+                12
+              ],
+              "value": {
+                "localDateTime": {
+                  "type": "nl.eveoh.threetengwt.LocalDateTime",
+                  "history": [
+                    13
+                  ],
+                  "value": {
+                    "localDate": {
+                      "type": "nl.eveoh.threetengwt.LocalDate",
+                      "history": [
+                        14
+                      ],
+                      "value": {
+                        "day": {
+                          "type": "int",
+                          "history": [
+                            10
+                          ],
+                          "value": 10
+                        },
+                        "month": {
+                          "type": "int",
+                          "history": [
+                            11
+                          ],
+                          "value": 11
+                        },
+                        "year": {
+                          "type": "int",
+                          "history": [
+                            2025
+                          ],
+                          "value": 2025
+                        }
+                      }
+                    },
+                    "localTime": {
+                      "type": "nl.eveoh.threetengwt.LocalTime",
+                      "history": [
+                        15
+                      ],
+                      "value": {
+                        "hour": {
+                          "type": "int",
+                          "history": [
+                            16
+                          ],
+                          "value": 16
+                        },
+                        "minute": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        },
+                        "second": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "zoneOffset": {
+                  "type": "nl.eveoh.threetengwt.ZoneOffset",
+                  "history": [
+                    16,
+                    3600
+                  ],
+                  "value": 3600
+                }
+              }
+            }
+          }
+        },
+        "eventType": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGDTO",
+          "history": [
+            27
+          ],
+          "value": {
+            "color": {
+              "type": "nl.eveoh.mytimetable.common.model.Color",
+              "history": [
+                28
+              ],
+              "value": {
+                "blue": {
+                  "type": "int",
+                  "history": [
+                    0
+                  ],
+                  "value": 0
+                },
+                "green": {
+                  "type": "int",
+                  "history": [
+                    255
+                  ],
+                  "value": 255
+                },
+                "red": {
+                  "type": "int",
+                  "history": [
+                    255
+                  ],
+                  "value": 255
+                }
+              }
+            },
+            "group": {
+              "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.EventTypeGroupGDTO",
+              "history": [
+                29
+              ],
+              "value": {
+                "object1": {
+                  "type": "java.util.HashMap",
+                  "history": [
+                    3,
+                    0
+                  ],
+                  "value": {}
+                },
+                "object2": {
+                  "type": "object",
+                  "history": [
+                    0
+                  ],
+                  "value": null
+                },
+                "string1": {
+                  "type": "string",
+                  "history": [
+                    41
+                  ],
+                  "value": "FOR01"
+                },
+                "string2": {
+                  "type": "string",
+                  "history": [
+                    42
+                  ],
+                  "value": "Forelæsning"
+                }
+              }
+            },
+            "object1": {
+              "type": "java.util.HashMap",
+              "history": [
+                3,
+                0
+              ],
+              "value": {}
+            },
+            "string1": {
+              "type": "string",
+              "history": [
+                41
+              ],
+              "value": "FOR01"
+            },
+            "string2": {
+              "type": "string",
+              "history": [
+                41
+              ],
+              "value": "FOR01"
+            },
+            "string3": {
+              "type": "string",
+              "history": [
+                42
+              ],
+              "value": "Forelæsning"
+            }
+          }
+        },
+        "object1": {
+          "type": "java.util.HashMap",
+          "history": [
+            3,
+            1
+          ],
+          "value": {
+            "2020!room!1584-124": {
+              "type": "java.util.HashSet",
+              "history": [
+                6,
+                0
+              ],
+              "value": []
+            }
+          }
+        },
+        "object10": {
+          "type": "java.lang.Integer:back_reference",
+          "history": [
+            -18
+          ],
+          "value": 0
+        },
+        "object11": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object12": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object13": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object14": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object15": {
+          "type": "java.util.HashMap",
+          "history": [
+            3,
+            4
+          ],
+          "value": {
+            "ModuleName": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                43
+              ],
+              "value": "Kunst- og visualitetshistorie 1"
+            },
+            "ModuleUser2": {
+              "type": "java.lang.String",
+              "history": [
+                4,
+                44
+              ],
+              "value": "Art and visuality history 1"
+            },
+            "NoPublishStaff": {
+              "type": "java.lang.String:back_reference",
+              "history": [
+                -32
+              ],
+              "value": "false"
+            },
+            "NoPublishStudent": {
+              "type": "java.lang.String:back_reference",
+              "history": [
+                -32
+              ],
+              "value": "false"
+            }
+          }
+        },
+        "object16": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object2": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object3": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object4": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object5": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object6": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object7": {
+          "type": "string",
+          "history": [
+            40
+          ],
+          "value": "FO"
+        },
+        "object8": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "object9": {
+          "type": "object",
+          "history": [
+            0
+          ],
+          "value": null
+        },
+        "startDate": {
+          "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DateTimeGDTO",
+          "history": [
+            11
+          ],
+          "value": {
+            "object1": {
+              "type": "object",
+              "history": [
+                0
+              ],
+              "value": null
+            },
+            "offsetDate": {
+              "type": "nl.eveoh.threetengwt.OffsetDateTime",
+              "history": [
+                12
+              ],
+              "value": {
+                "localDateTime": {
+                  "type": "nl.eveoh.threetengwt.LocalDateTime",
+                  "history": [
+                    13
+                  ],
+                  "value": {
+                    "localDate": {
+                      "type": "nl.eveoh.threetengwt.LocalDate",
+                      "history": [
+                        14
+                      ],
+                      "value": {
+                        "day": {
+                          "type": "int",
+                          "history": [
+                            10
+                          ],
+                          "value": 10
+                        },
+                        "month": {
+                          "type": "int",
+                          "history": [
+                            11
+                          ],
+                          "value": 11
+                        },
+                        "year": {
+                          "type": "int",
+                          "history": [
+                            2025
+                          ],
+                          "value": 2025
+                        }
+                      }
+                    },
+                    "localTime": {
+                      "type": "nl.eveoh.threetengwt.LocalTime",
+                      "history": [
+                        15
+                      ],
+                      "value": {
+                        "hour": {
+                          "type": "int",
+                          "history": [
+                            12
+                          ],
+                          "value": 12
+                        },
+                        "minute": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        },
+                        "second": {
+                          "type": "int",
+                          "history": [
+                            0
+                          ],
+                          "value": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "zoneOffset": {
+                  "type": "nl.eveoh.threetengwt.ZoneOffset",
+                  "history": [
+                    16,
+                    3600
+                  ],
+                  "value": 3600
+                }
+              }
+            }
+          }
+        },
+        "string1": {
+          "type": "string",
+          "history": [
+            44
+          ],
+          "value": "Art and visuality history 1"
+        },
+        "string2": {
+          "type": "string",
+          "history": [
+            38
+          ],
+          "value": "2020!200257-16"
+        }
+      }
+    }
+  ]
+}

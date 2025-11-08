@@ -3,10 +3,17 @@ package api
 import (
 	"log"
 	"net/http"
+	"sync"
 )
 
 type APIHandler struct {
 	Requester *Requester
+	State     *RoomState
+}
+
+type RoomState struct {
+	mu    sync.RWMutex
+	Rooms map[string]string
 }
 
 func NewAPIHandler() *APIHandler {
@@ -17,6 +24,10 @@ func NewAPIHandler() *APIHandler {
 
 	return &APIHandler{
 		Requester: requester,
+		State: &RoomState{
+			mu:    sync.RWMutex{},
+			Rooms: make(map[string]string),
+		},
 	}
 }
 
