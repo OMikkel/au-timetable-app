@@ -17,7 +17,7 @@ build-decode:
 clean:
 	rm -rf bin/
 run:
-	docker compose up --build
+	docker compose up --build -d
 run-dev:
 	DEVELOPMENT=true docker compose up --build
 .PHONY: http http-dev decode decode-dev test test-dev build build-decode clean run run-dev
