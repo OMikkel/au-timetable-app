@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strings"
 	"test/encoder"
+	"time"
 )
 
 type Requester struct {
@@ -20,17 +21,30 @@ type Requester struct {
 
 func NewRequester() (*Requester, error) {
 	r := &Requester{}
-	err := r.setupRequester()
+	err := r.getTokens()
 	if err != nil {
 		return nil, fmt.Errorf("failed to setup requester: %v", err)
 	}
 	r.ModuleBase = "https://timetable.au.dk/mytimetable/"
 	r.Permutation = "F943320AB66B64CED93C40CE6A5B4B47"
 	r.Encoder = encoder.NewEncoder(r.ModuleBase, r.Permutation)
+
+	go func() {
+		// Refresh tokens every 30 minutes
+		for range time.Tick(30 * time.Minute) {
+			err := r.getTokens()
+			if err != nil {
+				log.Printf("Error refreshing tokens: %v", err)
+				return
+			}
+			log.Printf("Refreshed tokens: SessionID=%s, CSRFToken=%s", r.SessionID, r.CSRFToken)
+		}
+	}()
+
 	return r, nil
 }
 
-func (r *Requester) setupRequester() error {
+func (r *Requester) getTokens() error {
 	resp, err := http.Get("https://timetable.au.dk/schedule")
 	if err != nil {
 		return fmt.Errorf("failed to get initial page: %v", err)
