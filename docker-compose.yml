@@ -1,0 +1,20 @@
+version: "3"
+
+services:
+  frontend:
+    image: au-room-schedule-finder/frontend:latest
+    build: ./frontend
+    ports:
+      - "5080:3000"
+    environment:
+      - BACKEND_URL=http://backend:8080
+    depends_on:
+      - backend
+
+  backend:
+    image: au-room-schedule-finder/backend:latest
+    build: ./backend
+
+networks:
+  default:
+    driver: bridge

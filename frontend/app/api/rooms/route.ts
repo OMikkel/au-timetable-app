@@ -5,7 +5,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get('search');
 
-    const apiUrl = `http://localhost:8080/rooms?search=${encodeURIComponent(search || '')}`;
+    const apiUrl = `${process.env.BACKEND_URL}/rooms?search=${encodeURIComponent(search || '')}`;
 
     const response = await fetch(apiUrl);
     if (!response.ok) {

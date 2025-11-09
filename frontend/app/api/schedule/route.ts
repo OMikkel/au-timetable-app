@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   const fromDate = searchParams.get('from');
   const toDate = searchParams.get('to');
 
-  const apiUrl = `http://localhost:8080/schedule?room=${encodeURIComponent(roomId || '')}&from=${encodeURIComponent(fromDate || '')}&to=${encodeURIComponent(toDate || '')}`;
+  const apiUrl = `${process.env.BACKEND_URL}/schedule?room=${encodeURIComponent(roomId || '')}&from=${encodeURIComponent(fromDate || '')}&to=${encodeURIComponent(toDate || '')}`;
 
   const response = await fetch(apiUrl);
   if (!response.ok) {
