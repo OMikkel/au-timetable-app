@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 	"runtime/debug"
 	"test/api"
 	"time"
@@ -17,6 +18,10 @@ type responseWriter struct {
 }
 
 func main() {
+	if os.Getenv("AUTH_TOKEN") == "" {
+		log.Fatalf("AUTH_TOKEN environment variable is not set")
+	}
+
 	r := http.NewServeMux()
 
 	apiHandler := api.NewAPIHandler()
@@ -28,8 +33,30 @@ func main() {
 
 	loggingRouter := LoggingMiddleware()
 
+	corsHandler := cors.New(cors.Options{
+		AllowedOrigins: []string{"au-rooms.omikkel.com"},
+		AllowedMethods: []string{"GET", "OPTIONS"},
+		AllowedHeaders: []string{"Authorization", "Content-Type", "X-CSRF-Token"},
+	})
+	authHandler := AuthMiddleware(os.Getenv("AUTH_TOKEN"))
+
 	log.Printf("Starting server on :8080")
-	log.Fatal(http.ListenAndServe(":8080", cors.Default().Handler(loggingRouter(r))))
+	log.Fatal(http.ListenAndServe(":8080", corsHandler.Handler(authHandler(loggingRouter(r)))))
+}
+
+func AuthMiddleware(authToken string) func(next http.Handler) http.Handler {
+	return func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			// Example: Check for a specific header or token
+			authHeader := r.Header.Get("Authorization")
+			if authHeader != "Bearer "+authToken {
+				http.Error(w, "Unauthorized", http.StatusUnauthorized)
+				return
+			}
+
+			next.ServeHTTP(w, r)
+		})
+	}
 }
 
 // LoggingMiddleware logs the incoming HTTP request & its duration.
@@ -82,6 +109,4 @@ func (rw *responseWriter) WriteHeader(code int) {
 	rw.status = code
 	rw.ResponseWriter.WriteHeader(code)
 	rw.wroteHeader = true
-
-	return
 }
