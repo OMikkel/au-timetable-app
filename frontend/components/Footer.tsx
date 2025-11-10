@@ -1,6 +1,6 @@
 export default function Footer() {
     return (
-        <footer className="mt-auto border-t bg-background/95 backdrop-blur-sm">
+        <footer className="border-t bg-background/95 backdrop-blur-sm">
             <div className="container mx-auto px-4 py-6">
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-muted-foreground">
                     <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">

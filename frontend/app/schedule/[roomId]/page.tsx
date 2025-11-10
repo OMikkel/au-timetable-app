@@ -207,7 +207,7 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
     }
 
     return (
-        <div className="flex flex-col w-screen h-screen bg-linear-to-br from-background via-background to-muted/20">
+        <div className="flex flex-col w-screen min-h-screen bg-linear-to-br from-background via-background to-muted/20">
             <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-md border-b shadow-sm">
                 <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
                     <div className="flex items-center justify-between gap-2">
@@ -449,7 +449,6 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                     )}
                 </div>
             </div>
-            <Footer />
         </div>
     )
 }

@@ -1,7 +1,7 @@
 http:
 	cd backend && go run ./cmd/api/main.go
 http-dev:
-	cd backend && DEVELOPMENT=true go run ./cmd/api/main.go
+	cd backend && DEVELOPMENT=true && AUTH_TOKEN=development-token go run ./cmd/api/main.go
 decode:
 	cd backend && go run ./cmd/decode/main.go
 decode-dev:
