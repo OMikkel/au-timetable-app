@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { formatDateRange } from "little-date"
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { use, useEffect, useMemo, useState } from "react"
+import { use, useEffect, useMemo, useState } from "react";
+import Footer from "@/components/Footer";
 
 type Schedule = Event[]
 type Event = {
@@ -127,24 +128,6 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
     const [dateRange, setDateRange] = useState<ScheduleInterval>({from: {day: currentDate.getDate(), month: currentDate.getMonth() + 1, year: currentDate.getFullYear()}, to: {day: currentDate.getDate() + 1, month: currentDate.getMonth() + 1, year: currentDate.getFullYear()}})
 
     useEffect(() => {
-        // async function fetchRoom() {
-        //     try {
-        //         if (!roomId) return;
-        //         const response = await fetch("http://localhost:8080/rooms?search=" + roomId);
-        //         const data = await response.json();
-        //         if (data.length > 0) {
-        //             setRoom(data[0]);
-        //         }else{
-        //             throw new Error("Room not found");
-        //         }
-        //     } catch (error) {
-        //         console.error("Error fetching room:", error);
-        //         throw new Error("Failed to fetch room", { cause: error });
-        //     }
-        // }
-
-        // fetchRoom();
-
         // Check if room is in favorites
         function loadRoomFromFavorites() {
             const favorites = JSON.parse(localStorage.getItem('favoriteRooms') || '[]');
@@ -225,7 +208,6 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
 
     return (
         <div className="flex flex-col w-screen h-screen bg-linear-to-br from-background via-background to-muted/20">
-            {/* Header with back button and favorite */}
             <div className="sticky top-0 z-10 bg-background/95 backdrop-blur-md border-b shadow-sm">
                 <div className="container mx-auto px-3 sm:px-4 py-3 sm:py-4">
                     <div className="flex items-center justify-between gap-2">
@@ -236,8 +218,8 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="sm:w-4 sm:h-4">
                                 <path d="m15 18-6-6 6-6"/>
                             </svg>
-                            <span className="hidden xs:inline">Back to search</span>
-                            <span className="xs:hidden">Back</span>
+                            <span className="hidden xs:inline">Tilbage til søgning</span>
+                            <span className="xs:hidden">Tilbage</span>
                         </Link>
                         
                         <div className="flex items-center gap-2 sm:gap-3">
@@ -275,31 +257,29 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                 >
                                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                                 </svg>
-                                <span className="hidden sm:inline">{isFavorite ? 'Saved' : 'Save'}</span>
+                                <span className="hidden sm:inline">{isFavorite ? 'Gemt' : 'Gem'}</span>
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            {/* Main content area with scroll */}
             <div className="flex-1 overflow-y-auto">
                 <div className="container mx-auto px-3 sm:px-4 py-4 sm:py-8">
                     {!room ? (
                         <div className="flex items-center justify-center min-h-[400px]">
                             <div className="text-center">
-                                <div className="animate-pulse text-muted-foreground mb-2 text-sm sm:text-base">Loading room details...</div>
+                                <div className="animate-pulse text-muted-foreground mb-2 text-sm sm:text-base">Indlæser lokaleoplysninger...</div>
                                 <div className="text-xs sm:text-sm text-muted-foreground">{roomId}</div>
                             </div>
                         </div>
                     ) : (
                         <div className="max-w-7xl mx-auto">
-                            {/* Room header */}
                             <div className="mb-6 sm:mb-8">
                                 <div className="flex items-start justify-between gap-3 sm:gap-4 flex-wrap">
                                     <div>
                                         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-1 sm:mb-2">{room.string3}</h1>
-                                        <p className="text-sm sm:text-base md:text-lg text-muted-foreground">Room ID: {room.string2}</p>
+                                        <p className="text-sm sm:text-base md:text-lg text-muted-foreground">Lokale ID: {room.string2}</p>
                                     </div>
                                     {schedule && (() => {
                                         const now = new Date();
@@ -330,10 +310,10 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                                 <div className="flex flex-col gap-1.5 sm:gap-2">
                                                     <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-red-500/10 border-2 border-red-500/20 text-red-700 dark:text-red-400 font-semibold text-sm sm:text-base">
                                                         <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-red-500 animate-pulse"></div>
-                                                        Occupied
+                                                        Optaget
                                                     </div>
                                                     <p className="text-[10px] sm:text-xs text-muted-foreground text-right">
-                                                        Free in {formatTimeUntil(minutesLeft)}
+                                                        Fri om {formatTimeUntil(minutesLeft)}
                                                     </p>
                                                 </div>
                                             );
@@ -347,10 +327,10 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                                 <div className="flex flex-col gap-1.5 sm:gap-2">
                                                     <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-green-500/10 border-2 border-green-500/20 text-green-700 dark:text-green-400 font-semibold text-sm sm:text-base">
                                                         <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-green-500"></div>
-                                                        Available
+                                                        Ledig
                                                     </div>
                                                     <p className="text-[10px] sm:text-xs text-muted-foreground text-right">
-                                                        Next: {formatTimeUntil(minutesUntil)}
+                                                        Næste begivenhed om: {formatTimeUntil(minutesUntil)}
                                                     </p>
                                                 </div>
                                             );
@@ -358,7 +338,7 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                             return (
                                                 <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-green-500/10 border-2 border-green-500/20 text-green-700 dark:text-green-400 font-semibold text-sm sm:text-base">
                                                     <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-green-500"></div>
-                                                    Available
+                                                    Ledig
                                                 </div>
                                             );
                                         }
@@ -366,12 +346,10 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                 </div>
                             </div>
 
-                            {/* Schedule section */}
                             <div className="grid lg:grid-cols-[auto_1fr] gap-4 sm:gap-6 lg:gap-8 items-start">
-                                {/* Calendar */}
                                 <Card className="shadow-lg gap-2">
                                     <CardHeader className="p-0 px-4 sm:px-6">
-                                        <h2 className="text-lg sm:text-xl font-semibold">Select Date</h2>
+                                        <h2 className="text-lg sm:text-xl font-semibold">Vælg dato</h2>
                                     </CardHeader>
                                     <CardContent className="p-0 px-4 sm:px-6">
                                         <div className="border rounded-xl">
@@ -380,11 +358,10 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                     </CardContent>
                                 </Card>
 
-                                {/* Events list */}
                                 <Card className="shadow-lg">
                                     <CardHeader>
                                         <h2 className="text-xl font-semibold">
-                                            Schedule for {date.toLocaleDateString('da-DK', { 
+                                            Skema for {date.toLocaleDateString('da-DK', { 
                                                 weekday: 'long', 
                                                 year: 'numeric', 
                                                 month: 'long', 
@@ -395,7 +372,7 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                     <CardContent className="p-4 sm:p-6">
                                         {!schedule ? (
                                             <div className="flex items-center justify-center py-8 sm:py-12">
-                                                <div className="animate-pulse text-muted-foreground text-sm sm:text-base">Loading schedule...</div>
+                                                <div className="animate-pulse text-muted-foreground text-sm sm:text-base">Indlæser skema...</div>
                                             </div>
                                         ) : (
                                             <div className="space-y-2 sm:space-y-3">
@@ -407,8 +384,8 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                                                             <line x1="8" x2="8" y1="2" y2="6"/>
                                                             <line x1="3" x2="21" y1="10" y2="10"/>
                                                         </svg>
-                                                        <p className="font-medium">No events scheduled</p>
-                                                        <p className="text-sm mt-1">This room has no bookings for the selected date.</p>
+                                                        <p className="font-medium">Ingen begivenheder planlagt</p>
+                                                        <p className="text-sm mt-1">Dette lokale har ingen reservationer for den valgte dato.</p>
                                                     </div>
                                                 ) : (
                                                     <div className="space-y-3">
@@ -472,6 +449,7 @@ export default function Page({ params }: { params: Promise<{ roomId: string }> }
                     )}
                 </div>
             </div>
+            <Footer />
         </div>
     )
 }
