@@ -16,8 +16,27 @@ build-decode:
 	cd backend && go build -o ../bin/decode ./cmd/decode/main.go
 clean:
 	rm -rf bin/
+setup:
+	@echo "🔐 Generating secure authentication token..."
+	@if [ -f .env ]; then \
+		echo "⚠️  .env file already exists!"; \
+		read -p "Overwrite? (y/N): " answer; \
+		if [ "$$answer" != "y" ] && [ "$$answer" != "Y" ]; then \
+			echo "Setup cancelled."; \
+			exit 1; \
+		fi; \
+	fi
+	@TOKEN=$$(openssl rand -hex 32); \
+	echo "AUTH_TOKEN=$$TOKEN" > .env; \
+	echo "BACKEND_SECRET=$$TOKEN" >> .env
+	@echo "✅ .env file created successfully!"
+	@echo "🚀 Run 'make run' to start the application"
 run:
 	docker compose up --build -d
 run-dev:
 	DEVELOPMENT=true docker compose up --build
-.PHONY: http http-dev decode decode-dev test test-dev build build-decode clean run run-dev
+stop:
+	docker compose down
+logs:
+	docker compose logs -f
+.PHONY: http http-dev decode decode-dev test test-dev build build-decode clean setup run run-dev stop logs

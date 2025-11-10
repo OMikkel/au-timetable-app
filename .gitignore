@@ -3,3 +3,9 @@
 node_modules
 gwt_env
 js
+
+# Environment variables (contains secrets)
+.env
+
+# Keep the example file in git
+!.env.example
