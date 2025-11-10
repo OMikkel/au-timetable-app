@@ -9,16 +9,6 @@ import (
 )
 
 func SimplifyDecodedObject(object interface{}) (interface{}, error) {
-	//parsedObjects := make(map[string]interface{})
-
-	//parsedObj, err := simplify(object)
-	//if err != nil {
-	//	return nil, err
-	//}
-	//parsedObjects["result"] = parsedObj
-	//
-	//return parsedObjects, nil
-
 	return simplify(object)
 }
 

@@ -1,8 +1,8 @@
-# AU Lokale Finder 🚪
+# AU Room Timetable App
 
-Find ledige lokaler på Aarhus Universitet og se deres skemaer i realtid.
+Find available rooms at Aarhus University and view their schedules in real-time.
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Docker & Docker Compose
@@ -39,14 +39,7 @@ make http        # Run backend locally (without Docker)
 make test        # Run tests
 ```
 
-## 🔒 Security Notes
-
-- **Never commit `.env` to git** - it contains sensitive secrets
-- The `.env` file is already in `.gitignore`
-- Use the `setup.sh` script for easy deployment
-- Generate a new token for each environment (dev, staging, production)
-
-## 🛠️ Development
+## Development
 
 ### Run backend locally
 ```bash
@@ -68,29 +61,19 @@ make test
 make build
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 .
 ├── backend/          # Go API server
 ├── frontend/         # Next.js frontend
 ├── .env.example      # Environment variables template
-├── .env             # Your secrets (not in git)
 ├── docker-compose.yml
-├── setup.sh         # Easy setup script
 └── Makefile
 ```
 
-## 🌐 Deployment
-
-For production deployment, make sure to:
-1. Generate a strong secret token
-2. Set up proper environment variables
-3. Use HTTPS
-4. Configure proper CORS settings
-
-## 👨‍💻 Author
+## Author
 
 Created by [Mikkel Maae Østergaard](https://mikkelmaae.dev)
 
-⚠️ **Not affiliated with Aarhus Universitet**
+**Not affiliated with Aarhus Universitet**
