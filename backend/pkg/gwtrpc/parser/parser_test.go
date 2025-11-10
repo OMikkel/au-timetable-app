@@ -1,20 +1,24 @@
-package tests
+package parser_test
 
 import (
 	"bytes"
 	"encoding/json"
-	"github.com/google/go-cmp/cmp"
 	"os"
-	"test/decoder"
-	"test/parser"
+	"path/filepath"
 	"testing"
+
+	"github.com/OMikkel/au-timetable-app/backend/pkg/gwtrpc/decoder"
+	"github.com/OMikkel/au-timetable-app/backend/pkg/gwtrpc/parser"
+	"github.com/google/go-cmp/cmp"
 )
+
+var testDataDir = "../../../testdata"
 
 func TestParser1(t *testing.T) {
 	var payloadBuffer bytes.Buffer
 	var resultBuffer bytes.Buffer
 
-	payloadFile, err := os.Open("testdata/TestDecoder1Payload.txt")
+	payloadFile, err := os.Open(filepath.Join(testDataDir, "TestDecoder1Payload.txt"))
 	if err != nil {
 		t.Errorf("Error opening payload file: %v", err)
 	}
@@ -43,12 +47,12 @@ func TestParser1(t *testing.T) {
 		t.Errorf("Error unmarshaling result JSON string: %v", err)
 	}
 
-	err = os.WriteFile("testdata/TestParser1Output.json", jsonString, 0644)
+	err = os.WriteFile(filepath.Join(testDataDir, "TestParser1Output.json"), jsonString, 0644)
 	if err != nil {
 		t.Errorf("Error writing output JSON file: %v", err)
 	}
 
-	resultFile, err := os.Open("testdata/TestParser1Result.json")
+	resultFile, err := os.Open(filepath.Join(testDataDir, "TestParser1Result.json"))
 	if err != nil {
 		t.Errorf("Error opening result file: %v", err)
 	}
@@ -72,7 +76,7 @@ func TestParser2(t *testing.T) {
 	var payloadBuffer bytes.Buffer
 	var resultBuffer bytes.Buffer
 
-	payloadFile, err := os.Open("testdata/TestDecoder2Payload.txt")
+	payloadFile, err := os.Open(filepath.Join(testDataDir, "TestDecoder2Payload.txt"))
 	if err != nil {
 		t.Errorf("Error opening payload file: %v", err)
 	}
@@ -101,12 +105,12 @@ func TestParser2(t *testing.T) {
 		t.Errorf("Error unmarshaling result JSON string: %v", err)
 	}
 
-	err = os.WriteFile("testdata/TestParser2Output.json", jsonString, 0644)
+	err = os.WriteFile(filepath.Join(testDataDir, "TestParser2Output.json"), jsonString, 0644)
 	if err != nil {
 		t.Errorf("Error writing output JSON file: %v", err)
 	}
 
-	resultFile, err := os.Open("testdata/TestParser2Result.json")
+	resultFile, err := os.Open(filepath.Join(testDataDir, "TestParser2Result.json"))
 	if err != nil {
 		t.Errorf("Error opening result file: %v", err)
 	}
@@ -130,7 +134,7 @@ func TestParser3(t *testing.T) {
 	var payloadBuffer bytes.Buffer
 	var resultBuffer bytes.Buffer
 
-	payloadFile, err := os.Open("testdata/TestDecoder3Payload.txt")
+	payloadFile, err := os.Open(filepath.Join(testDataDir, "TestDecoder3Payload.txt"))
 	if err != nil {
 		t.Errorf("Error opening payload file: %v", err)
 	}
@@ -159,12 +163,12 @@ func TestParser3(t *testing.T) {
 		t.Errorf("Error unmarshaling result JSON string: %v", err)
 	}
 
-	err = os.WriteFile("testdata/TestParser3Output.json", jsonString, 0644)
+	err = os.WriteFile(filepath.Join(testDataDir, "TestParser3Output.json"), jsonString, 0644)
 	if err != nil {
 		t.Errorf("Error writing output JSON file: %v", err)
 	}
 
-	resultFile, err := os.Open("testdata/TestParser3Result.json")
+	resultFile, err := os.Open(filepath.Join(testDataDir, "TestParser3Result.json"))
 	if err != nil {
 		t.Errorf("Error opening result file: %v", err)
 	}

@@ -1,13 +1,3 @@
-package logger
-
-import (
-	"encoding/json"
-	"log"
-	"os"
-	"strings"
-	"time"
-)
-
 // Package logger provides structured JSON logging with configurable log levels.
 //
 // Log levels can be controlled via the LOG_LEVEL environment variable:
@@ -17,6 +7,15 @@ import (
 //   - fatal: logs fatal messages only
 //
 // Example: LOG_LEVEL=warn will suppress info logs but show warnings and errors.
+package logger
+
+import (
+	"encoding/json"
+	"log"
+	"os"
+	"strings"
+	"time"
+)
 
 // Log levels
 const (

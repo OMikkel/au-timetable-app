@@ -5,7 +5,7 @@
 package parser
 
 import (
-	"test/decoder"
+	"github.com/OMikkel/au-timetable-app/backend/pkg/gwtrpc/decoder"
 )
 
 func SimplifyDecodedObject(object interface{}) (interface{}, error) {

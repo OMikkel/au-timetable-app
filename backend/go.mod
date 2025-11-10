@@ -1,4 +1,4 @@
-module test
+module github.com/OMikkel/au-timetable-app/backend
 
 go 1.23.3
 

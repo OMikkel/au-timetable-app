@@ -136,7 +136,7 @@
               ],
               "value": "Locations"
             },
-            "string2": {
+            "roomNumber": {
               "type": "string",
               "history": [
                 9

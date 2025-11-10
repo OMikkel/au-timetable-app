@@ -3,6 +3,7 @@
 node_modules
 gwt_env
 js
+bin
 
 # Environment variables (contains secrets)
 .env

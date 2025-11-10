@@ -4,14 +4,11 @@ import (
 	"bytes"
 	"fmt"
 	"os"
-	"test/decoder"
+
+	"github.com/OMikkel/au-timetable-app/backend/pkg/gwtrpc/decoder"
 )
 
 func main() {
-	// Placeholder for your GWT-RPC payload.
-	// Replace the content of this string with the actual payload you want to decode.
-	// The provided payload is a simplified example for demonstration.
-
 	var gwtPayloadBuffer bytes.Buffer
 
 	arguments := os.Args[1:]
@@ -29,21 +26,12 @@ func main() {
 		return
 	}
 
-	// The GWT-RPC response is often prefixed with //OK or //EX.
-	// We need to remove this prefix before parsing.
-
-	decoder := decoder.NewDecoder(gwtPayloadBuffer)
-	_, err = decoder.Decode()
+	d := decoder.NewDecoder(gwtPayloadBuffer)
+	_, err = d.Decode()
 	if err != nil {
 		fmt.Println("Error decoding GWT-RPC payload:", err)
 		return
 	}
 
-	// Print the decoded results.
-	// The structure of the 'results' slice will mirror the structure
-	// of the Java objects serialized in the original payload.
-	fmt.Println("Successfully decoded payload")
-	// for i, result := range results {
-	// 	fmt.Printf("Object %d: %v (Type: %T)\n", i, result, result)
-	// }
+	fmt.Println("GWT-RPC payload successfully decoded!")
 }
