@@ -22,7 +22,7 @@ export default function Footer() {
                     </div>
                     <div className="flex items-center gap-4">
                         <a
-                            href="https://github.com/OMikkel"
+                            href="https://github.com/OMikkel/au-timetable-app"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="hover:text-foreground transition-colors"
