@@ -1,4 +1,4 @@
-version: "3"
+name: "au-room-schedule-finder"
 
 services:
   frontend:

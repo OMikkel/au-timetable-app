@@ -121,6 +121,13 @@
               ],
               "value": false
             },
+            "roomNumber": {
+              "type": "string",
+              "history": [
+                9
+              ],
+              "value": "Location"
+            },
             "searchMatchMode": {
               "type": "nl.eveoh.mytimetable.common.model.SearchMatchMode",
               "history": [
@@ -135,13 +142,6 @@
                 8
               ],
               "value": "Locations"
-            },
-            "string2": {
-              "type": "string",
-              "history": [
-                9
-              ],
-              "value": "Location"
             },
             "string3": {
               "type": "string",
@@ -315,6 +315,13 @@
               ],
               "value": false
             },
+            "roomNumber": {
+              "type": "string",
+              "history": [
+                9
+              ],
+              "value": "Location"
+            },
             "searchMatchMode": {
               "type": "nl.eveoh.mytimetable.common.model.SearchMatchMode:back_reference",
               "history": [
@@ -328,13 +335,6 @@
                 8
               ],
               "value": "Locations"
-            },
-            "string2": {
-              "type": "string",
-              "history": [
-                9
-              ],
-              "value": "Location"
             },
             "string3": {
               "type": "string",
@@ -508,6 +508,13 @@
               ],
               "value": false
             },
+            "roomNumber": {
+              "type": "string",
+              "history": [
+                9
+              ],
+              "value": "Location"
+            },
             "searchMatchMode": {
               "type": "nl.eveoh.mytimetable.common.model.SearchMatchMode:back_reference",
               "history": [
@@ -521,13 +528,6 @@
                 8
               ],
               "value": "Locations"
-            },
-            "string2": {
-              "type": "string",
-              "history": [
-                9
-              ],
-              "value": "Location"
             },
             "string3": {
               "type": "string",

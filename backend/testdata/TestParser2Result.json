@@ -15,9 +15,9 @@
       "linkedHashSet": [],
       "object1": null,
       "optionMode": false,
+      "roomNumber": "Location",
       "searchMatchMode": true,
       "string1": "Locations",
-      "string2": "Location",
       "string3": "room"
     },
     "hashMap": {},
@@ -44,9 +44,9 @@
       "linkedHashSet": [],
       "object1": null,
       "optionMode": false,
+      "roomNumber": "Location",
       "searchMatchMode": true,
       "string1": "Locations",
-      "string2": "Location",
       "string3": "room"
     },
     "hashMap": {},
@@ -73,9 +73,9 @@
       "linkedHashSet": [],
       "object1": null,
       "optionMode": false,
+      "roomNumber": "Location",
       "searchMatchMode": true,
       "string1": "Locations",
-      "string2": "Location",
       "string3": "room"
     },
     "hashMap": {},

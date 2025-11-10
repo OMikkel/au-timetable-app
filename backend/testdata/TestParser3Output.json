@@ -3,6 +3,7 @@
     "boolean1": true,
     "boolean2": false,
     "boolean3": false,
+    "courseId": "550241U003",
     "department": {
       "object1": {},
       "string1": "2020!5100",
@@ -29,9 +30,9 @@
     },
     "eventType": {
       "color": {
-        "blue": 0,
+        "blue": 255,
         "green": 255,
-        "red": 255
+        "red": 0
       },
       "group": {
         "object1": {},
@@ -44,6 +45,7 @@
       "string2": "FOR01",
       "string3": "Forelæsning"
     },
+    "notes": null,
     "object1": {
       "2020!room!1533-103": []
     },
@@ -64,7 +66,16 @@
     "object4": null,
     "object5": null,
     "object6": null,
-    "object7": null,
+    "object7": [
+      {
+        "object1": null,
+        "object2": null,
+        "object3": {},
+        "string1": "2020!1533-103",
+        "string2": "1533-103",
+        "string3": "1533-103 Aud. E"
+      }
+    ],
     "object8": null,
     "object9": null,
     "startDate": {
@@ -85,14 +96,14 @@
         "zoneOffset": 3600
       }
     },
-    "string1": "550241U003",
-    "string2": "2020!204857-15",
-    "string3": "Introduction to Mathematics and Optimisation [EN]"
+    "string1": "Introduction to Mathematics and Optimisation [EN]",
+    "string2": "2020!204857-15"
   },
   {
     "boolean1": true,
     "boolean2": false,
     "boolean3": false,
+    "courseId": "550171U010",
     "department": {
       "object1": {},
       "string1": "2020!5100",
@@ -119,9 +130,9 @@
     },
     "eventType": {
       "color": {
-        "blue": 0,
+        "blue": 255,
         "green": 255,
-        "red": 255
+        "red": 0
       },
       "group": {
         "object1": {},
@@ -134,6 +145,7 @@
       "string2": "FOR01",
       "string3": "Forelæsning"
     },
+    "notes": null,
     "object1": {
       "2020!room!1533-103": []
     },
@@ -154,7 +166,16 @@
     "object4": null,
     "object5": null,
     "object6": null,
-    "object7": null,
+    "object7": [
+      {
+        "object1": null,
+        "object2": null,
+        "object3": {},
+        "string1": "2020!1533-103",
+        "string2": "1533-103",
+        "string3": "1533-103 Aud. E"
+      }
+    ],
     "object8": null,
     "object9": null,
     "startDate": {
@@ -175,8 +196,7 @@
         "zoneOffset": 3600
       }
     },
-    "string1": "550171U010",
-    "string2": "2020!197822-15",
-    "string3": "Linear Transformations"
+    "string1": "Linear Transformations",
+    "string2": "2020!197822-15"
   }
 ]

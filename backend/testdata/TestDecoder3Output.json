@@ -32,6 +32,13 @@
           ],
           "value": false
         },
+        "courseId": {
+          "type": "string",
+          "history": [
+            24
+          ],
+          "value": "550241U003"
+        },
         "department": {
           "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DepartmentGDTO",
           "history": [
@@ -181,9 +188,9 @@
                 "blue": {
                   "type": "int",
                   "history": [
-                    0
+                    255
                   ],
-                  "value": 0
+                  "value": 255
                 },
                 "green": {
                   "type": "int",
@@ -195,9 +202,9 @@
                 "red": {
                   "type": "int",
                   "history": [
-                    255
+                    0
                   ],
-                  "value": 255
+                  "value": 0
                 }
               }
             },
@@ -268,6 +275,13 @@
               "value": "Forelæsning"
             }
           }
+        },
+        "notes": {
+          "type": "string",
+          "history": [
+            0
+          ],
+          "value": null
         },
         "object1": {
           "type": "java.util.HashMap",
@@ -405,11 +419,64 @@
           "value": null
         },
         "object7": {
-          "type": "object",
+          "type": "java.util.TreeSet",
           "history": [
-            0
+            18,
+            1
           ],
-          "value": null
+          "value": [
+            {
+              "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.LocationGDTO",
+              "history": [
+                20
+              ],
+              "value": {
+                "object1": {
+                  "type": "object",
+                  "history": [
+                    0
+                  ],
+                  "value": null
+                },
+                "object2": {
+                  "type": "object",
+                  "history": [
+                    0
+                  ],
+                  "value": null
+                },
+                "object3": {
+                  "type": "java.util.HashMap",
+                  "history": [
+                    3,
+                    0
+                  ],
+                  "value": {}
+                },
+                "string1": {
+                  "type": "string",
+                  "history": [
+                    21
+                  ],
+                  "value": "2020!1533-103"
+                },
+                "string2": {
+                  "type": "string",
+                  "history": [
+                    22
+                  ],
+                  "value": "1533-103"
+                },
+                "string3": {
+                  "type": "string",
+                  "history": [
+                    23
+                  ],
+                  "value": "1533-103 Aud. E"
+                }
+              }
+            }
+          ]
         },
         "object8": {
           "type": "object",
@@ -525,9 +592,9 @@
         "string1": {
           "type": "string",
           "history": [
-            24
+            37
           ],
-          "value": "550241U003"
+          "value": "Introduction to Mathematics and Optimisation [EN]"
         },
         "string2": {
           "type": "string",
@@ -535,13 +602,6 @@
             17
           ],
           "value": "2020!204857-15"
-        },
-        "string3": {
-          "type": "string",
-          "history": [
-            37
-          ],
-          "value": "Introduction to Mathematics and Optimisation [EN]"
         }
       }
     },
@@ -571,6 +631,13 @@
             0
           ],
           "value": false
+        },
+        "courseId": {
+          "type": "string",
+          "history": [
+            39
+          ],
+          "value": "550171U010"
         },
         "department": {
           "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.DepartmentGDTO",
@@ -721,9 +788,9 @@
                 "blue": {
                   "type": "int",
                   "history": [
-                    0
+                    255
                   ],
-                  "value": 0
+                  "value": 255
                 },
                 "green": {
                   "type": "int",
@@ -735,9 +802,9 @@
                 "red": {
                   "type": "int",
                   "history": [
-                    255
+                    0
                   ],
-                  "value": 255
+                  "value": 0
                 }
               }
             },
@@ -808,6 +875,13 @@
               "value": "Forelæsning"
             }
           }
+        },
+        "notes": {
+          "type": "string",
+          "history": [
+            0
+          ],
+          "value": null
         },
         "object1": {
           "type": "java.util.HashMap",
@@ -943,11 +1017,64 @@
           "value": null
         },
         "object7": {
-          "type": "object",
+          "type": "java.util.TreeSet",
           "history": [
-            0
+            18,
+            1
           ],
-          "value": null
+          "value": [
+            {
+              "type": "nl.eveoh.mytimetable.web.gwt.shared.gdto.LocationGDTO",
+              "history": [
+                20
+              ],
+              "value": {
+                "object1": {
+                  "type": "object",
+                  "history": [
+                    0
+                  ],
+                  "value": null
+                },
+                "object2": {
+                  "type": "object",
+                  "history": [
+                    0
+                  ],
+                  "value": null
+                },
+                "object3": {
+                  "type": "java.util.HashMap",
+                  "history": [
+                    3,
+                    0
+                  ],
+                  "value": {}
+                },
+                "string1": {
+                  "type": "string",
+                  "history": [
+                    21
+                  ],
+                  "value": "2020!1533-103"
+                },
+                "string2": {
+                  "type": "string",
+                  "history": [
+                    22
+                  ],
+                  "value": "1533-103"
+                },
+                "string3": {
+                  "type": "string",
+                  "history": [
+                    23
+                  ],
+                  "value": "1533-103 Aud. E"
+                }
+              }
+            }
+          ]
         },
         "object8": {
           "type": "object",
@@ -1063,9 +1190,9 @@
         "string1": {
           "type": "string",
           "history": [
-            39
+            41
           ],
-          "value": "550171U010"
+          "value": "Linear Transformations"
         },
         "string2": {
           "type": "string",
@@ -1073,13 +1200,6 @@
             38
           ],
           "value": "2020!197822-15"
-        },
-        "string3": {
-          "type": "string",
-          "history": [
-            41
-          ],
-          "value": "Linear Transformations"
         }
       }
     }
