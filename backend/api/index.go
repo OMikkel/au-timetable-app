@@ -1,9 +1,9 @@
 package api
 
 import (
-	"log"
 	"net/http"
 	"sync"
+	"test/logger"
 )
 
 type APIHandler struct {
@@ -19,7 +19,9 @@ type RoomState struct {
 func NewAPIHandler() *APIHandler {
 	requester, err := NewRequester()
 	if err != nil {
-		log.Fatalf("Failed to create requester: %v", err)
+		logger.Fatal("Failed to create requester", map[string]interface{}{
+			"error": err.Error(),
+		})
 	}
 
 	return &APIHandler{
@@ -33,5 +35,8 @@ func NewAPIHandler() *APIHandler {
 
 func SendErrorResponse(w http.ResponseWriter, message string, statusCode int) {
 	http.Error(w, message, statusCode)
-	log.Printf("Error: %s, Status Code: %d", message, statusCode)
+	logger.Error("Error response sent", map[string]interface{}{
+		"message":     message,
+		"status_code": statusCode,
+	})
 }

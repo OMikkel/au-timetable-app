@@ -3,11 +3,11 @@ package api
 import (
 	"fmt"
 	"io"
-	"log"
 	"net/http"
 	"regexp"
 	"strings"
 	"test/encoder"
+	"test/logger"
 	"time"
 )
 
@@ -34,10 +34,14 @@ func NewRequester() (*Requester, error) {
 		for range time.Tick(30 * time.Minute) {
 			err := r.getTokens()
 			if err != nil {
-				log.Printf("Error refreshing tokens: %v", err)
+				logger.Error("Failed to refresh tokens", map[string]interface{}{
+					"error": err.Error(),
+				})
 				return
 			}
-			log.Printf("Refreshed tokens: SessionID=%s, CSRFToken=%s", r.SessionID, r.CSRFToken)
+			logger.Info("Refreshed session tokens", map[string]interface{}{
+				"session_id": r.SessionID,
+			})
 		}
 	}()
 
@@ -77,7 +81,9 @@ func (r *Requester) getTokens() error {
 	if r.CSRFToken == "" {
 		return fmt.Errorf("missing X-CSRF-Token header")
 	}
-	log.Printf("Setup Requester: SessionID=%s, CSRFToken=%s, ModuleBase=%s, Permutation=%s", r.SessionID, r.CSRFToken, r.ModuleBase, r.Permutation)
+	logger.Info("Initialized session tokens", map[string]interface{}{
+		"session_id": r.SessionID,
+	})
 	return nil
 }
 
@@ -86,6 +92,9 @@ func (r *Requester) requestScheduleService(payload string) (*http.Response, erro
 
 	req, err := http.NewRequest("POST", r.ModuleBase+"scheduleService", reader)
 	if err != nil {
+		logger.Error("Failed to create timetable request", map[string]interface{}{
+			"error": err.Error(),
+		})
 		return nil, fmt.Errorf("failed to create request: %v", err)
 	}
 	req.Header.Set("Content-Type", "text/x-gwt-rpc; charset=utf-8")
@@ -96,10 +105,12 @@ func (r *Requester) requestScheduleService(payload string) (*http.Response, erro
 	req.Header.Set("User-Agent", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36")
 	req.Header.Set("Referer", "https://timetable.au.dk/schedule")
 
-	fmt.Printf("Sending request to %s with payload:\n%s\n", req.URL.String(), payload)
 	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil {
+		logger.Error("Failed to execute timetable request", map[string]interface{}{
+			"error": err.Error(),
+		})
 		return nil, fmt.Errorf("failed to make request: %v", err)
 	}
 

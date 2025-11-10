@@ -9,7 +9,7 @@ services:
       - "5080:3000"
     environment:
       - BACKEND_URL=http://backend:8080
-      - BACKEND_SECRET=${BACKEND_SECRET}
+      - BACKEND_SECRET=${AUTH_TOKEN}
     depends_on:
       - backend
 
@@ -19,6 +19,9 @@ services:
     restart: always
     environment:
       - AUTH_TOKEN=${AUTH_TOKEN}
+      - PORT=8080
+      - DEVELOPMENT=${DEVELOPMENT:-false}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
 
 networks:
   default:

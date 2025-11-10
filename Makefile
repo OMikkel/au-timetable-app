@@ -27,8 +27,14 @@ setup:
 		fi; \
 	fi
 	@TOKEN=$$(openssl rand -hex 32); \
-	echo "AUTH_TOKEN=$$TOKEN" > .env; \
-	echo "BACKEND_SECRET=$$TOKEN" >> .env
+	echo "# AU Room Schedule Finder - Environment Configuration" > .env; \
+	echo "" >> .env; \
+	echo "# Authentication" >> .env; \
+	echo "AUTH_TOKEN=$$TOKEN" >> .env; \
+	echo "" >> .env; \
+	echo "# Optional: Backend configuration" >> .env; \
+	echo "# DEVELOPMENT=true" >> .env; \
+	echo "# LOG_LEVEL=info" >> .env
 	@echo "✅ .env file created successfully!"
 	@echo "🚀 Run 'make run' to start the application"
 run:

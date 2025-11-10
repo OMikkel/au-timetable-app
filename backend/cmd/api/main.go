@@ -1,11 +1,14 @@
 package main
 
 import (
-	"log"
+	"encoding/json"
+	"fmt"
 	"net/http"
 	"os"
+	"runtime"
 	"runtime/debug"
 	"test/api"
+	"test/logger"
 	"time"
 
 	"github.com/rs/cors"
@@ -17,10 +20,50 @@ type responseWriter struct {
 	wroteHeader bool
 }
 
-func main() {
-	if os.Getenv("AUTH_TOKEN") == "" {
-		log.Fatalf("AUTH_TOKEN environment variable is not set")
+type Config struct {
+	AuthToken      string
+	Port           string
+	AllowedOrigins []string
+	Development    bool
+}
+
+func loadConfig() (*Config, error) {
+	authToken := os.Getenv("AUTH_TOKEN")
+	if authToken == "" {
+		return nil, fmt.Errorf("AUTH_TOKEN environment variable is not set")
 	}
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	// CORS: localhost for development, no external origins needed since backend is internal
+	allowedOrigins := []string{"http://localhost:3000", "http://localhost:5080"}
+
+	isDev := os.Getenv("DEVELOPMENT") == "true"
+
+	return &Config{
+		AuthToken:      authToken,
+		Port:           port,
+		AllowedOrigins: allowedOrigins,
+		Development:    isDev,
+	}, nil
+}
+
+func main() {
+	config, err := loadConfig()
+	if err != nil {
+		logger.Fatal(err.Error(), nil)
+		os.Exit(1)
+	}
+
+	logger.Info("Starting AU Room Schedule API", map[string]interface{}{
+		"port":        config.Port,
+		"development": config.Development,
+		"go_version":  runtime.Version(),
+		"num_cpu":     runtime.NumCPU(),
+	})
 
 	r := http.NewServeMux()
 
@@ -31,26 +74,48 @@ func main() {
 
 	http.Handle("/", r)
 
-	loggingRouter := LoggingMiddleware()
+	loggingRouter := LoggingMiddleware(config.Development)
 
 	corsHandler := cors.New(cors.Options{
-		AllowedOrigins: []string{"au-rooms.omikkel.com"},
+		AllowedOrigins: config.AllowedOrigins,
 		AllowedMethods: []string{"GET", "OPTIONS"},
-		AllowedHeaders: []string{"Authorization", "Content-Type", "X-CSRF-Token"},
+		AllowedHeaders: []string{"Authorization", "Content-Type"},
 	})
-	authHandler := AuthMiddleware(os.Getenv("AUTH_TOKEN"))
+	authHandler := AuthMiddleware(config.AuthToken)
 
-	log.Printf("Starting server on :8080")
-	log.Fatal(http.ListenAndServe(":8080", corsHandler.Handler(authHandler(loggingRouter(r)))))
+	server := &http.Server{
+		Addr:         ":" + config.Port,
+		Handler:      corsHandler.Handler(authHandler(loggingRouter(r))),
+		ReadTimeout:  15 * time.Second,
+		WriteTimeout: 15 * time.Second,
+		IdleTimeout:  60 * time.Second,
+	}
+
+	logger.Info("Server listening", map[string]interface{}{
+		"address": server.Addr,
+	})
+
+	if err := server.ListenAndServe(); err != nil {
+		logger.Fatal("Server failed to start", map[string]interface{}{
+			"error": err.Error(),
+		})
+		os.Exit(1)
+	}
 }
 
 func AuthMiddleware(authToken string) func(next http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			// Example: Check for a specific header or token
 			authHeader := r.Header.Get("Authorization")
 			if authHeader != "Bearer "+authToken {
-				http.Error(w, "Unauthorized", http.StatusUnauthorized)
+				logger.Warn("Unauthorized request", map[string]interface{}{
+					"path":      r.URL.Path,
+					"client_ip": r.RemoteAddr,
+					"method":    r.Method,
+				})
+				w.Header().Set("Content-Type", "application/json")
+				w.WriteHeader(http.StatusUnauthorized)
+				json.NewEncoder(w).Encode(map[string]string{"error": "Unauthorized"})
 				return
 			}
 
@@ -59,34 +124,49 @@ func AuthMiddleware(authToken string) func(next http.Handler) http.Handler {
 	}
 }
 
-// LoggingMiddleware logs the incoming HTTP request & its duration.
-func LoggingMiddleware() func(http.Handler) http.Handler {
+// LoggingMiddleware logs the incoming HTTP request & its duration using structured JSON logging.
+func LoggingMiddleware(isDevelopment bool) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		fn := func(w http.ResponseWriter, r *http.Request) {
 			defer func() {
 				if err := recover(); err != nil {
 					w.WriteHeader(http.StatusInternalServerError)
-					log.Println(
-						"err", err,
-						"trace", debug.Stack(),
-					)
+					logger.Error("Panic recovered", map[string]interface{}{
+						"error": fmt.Sprintf("%v", err),
+						"trace": string(debug.Stack()),
+						"path":  r.URL.Path,
+					})
 				}
 			}()
 
 			start := time.Now()
 			wrapped := wrapResponseWriter(w)
 			next.ServeHTTP(wrapped, r)
-			log.Println(
-				"status", wrapped.status,
-				"method", r.Method,
-				"path", r.URL.Path+"?"+r.URL.RawQuery,
-				"duration", time.Since(start),
-				"client_ip", r.RemoteAddr,
-				"user_agent", r.UserAgent(),
-				"referer", r.Referer(),
-				"protocol", r.Proto,
-				"host", r.Host,
-			)
+
+			duration := time.Since(start)
+
+			logFields := map[string]interface{}{
+				"status":      wrapped.status,
+				"method":      r.Method,
+				"path":        r.URL.Path,
+				"query":       r.URL.RawQuery,
+				"duration_ms": duration.Milliseconds(),
+				"client_ip":   r.RemoteAddr,
+				"referer":     r.Referer(),
+			}
+
+			// Add more verbose fields in development
+			if isDevelopment {
+				logFields["user_agent"] = r.UserAgent()
+			}
+
+			if wrapped.status >= 500 {
+				logger.Error("HTTP request", logFields)
+			} else if wrapped.status >= 400 {
+				logger.Warn("HTTP request", logFields)
+			} else {
+				logger.Info("HTTP request", logFields)
+			}
 		}
 
 		return http.HandlerFunc(fn)
